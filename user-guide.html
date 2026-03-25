@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Az Solution — User Guide / Hướng Dẫn Sử Dụng</title>
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: Cambria, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+      background: #f0f2ff;
+    }
+
+    /* ========== LANGUAGE TOGGLE ========== */
+    body.lang-vi .en { display: none !important; }
+    body.lang-en .vi { display: none !important; }
+
+    /* ========== LAYOUT ========== */
+    .az-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ========== SIDEBAR ========== */
+    .az-sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 280px;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid #e8ecff;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .az-sidebar-header {
+      padding: 20px 20px 12px;
+      border-bottom: 2px solid #e8ecff;
+      flex-shrink: 0;
+    }
+    .az-sidebar-brand {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .az-sidebar-subtitle {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    /* Sidebar Controls */
+    .az-sidebar-controls {
+      padding: 12px 20px;
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .az-lang-btn {
+      padding: 5px 12px;
+      border: 2px solid #e8ecff;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #667eea;
+    }
+    .az-lang-btn.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Search */
+    .az-search-box {
+      padding: 0 20px 12px;
+      flex-shrink: 0;
+    }
+    .az-search-input {
+      width: 100%;
+      padding: 8px 12px 8px 32px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+      background: #fafbff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 10px center no-repeat;
+      transition: border-color 0.2s;
+    }
+    .az-search-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 2px rgba(102,126,234,0.15);
+    }
+
+    /* Nav */
+    .az-sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+    .az-nav-section {
+      padding: 0 12px;
+      margin-bottom: 4px;
+    }
+    .az-nav-link {
+      display: block;
+      padding: 8px 12px;
+      color: #555;
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .az-nav-link:hover {
+      background: #f0f2ff;
+      color: #667eea;
+    }
+    .az-nav-link.active {
+      background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+      color: #667eea;
+      font-weight: 600;
+    }
+    .az-nav-link .az-nav-num {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 50%;
+      background: #e8ecff;
+      color: #667eea;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .az-nav-link.active .az-nav-num {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+    .az-nav-sub {
+      padding-left: 42px;
+    }
+    .az-nav-sub .az-nav-link {
+      font-size: 12px;
+      padding: 4px 8px;
+      color: #777;
+    }
+    .az-nav-hidden { display: none; }
+
+    /* ========== MAIN CONTENT ========== */
+    .az-main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 24px 32px 60px;
+      max-width: 960px;
+    }
+
+    /* ========== HERO ========== */
+    .az-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      padding: 40px 36px;
+      color: #fff;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(102,126,234,0.3);
+    }
+    .az-hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .az-hero p {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+    .az-hero-version {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* ========== SECTIONS ========== */
+    .az-section {
+      margin-bottom: 40px;
+    }
+    .az-section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+    }
+    .az-section-intro {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* ========== CARD ========== */
+    .az-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .az-card h3, .az-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8ecff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .az-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #667eea;
+      margin: 16px 0 8px;
+    }
+    .az-card h5 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin: 12px 0 6px;
+    }
+    .az-card p { margin-bottom: 10px; }
+    .az-card ul, .az-card ol {
+      margin: 8px 0 12px 20px;
+    }
+    .az-card li { margin-bottom: 6px; }
+
+    /* ========== TOOLBAR ICON in headings ========== */
+    .az-icon {
+      width: 28px;
+      height: 28px;
+      vertical-align: middle;
+      border-radius: 4px;
+      background: #f0f2ff;
+      padding: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .az-icon-lg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* ========== TOOLBAR VISUAL ========== */
+    .az-toolbar-visual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 16px;
+      background: #f8f9ff;
+      border: 1px solid #e8ecff;
+      border-radius: 10px;
+      margin: 12px 0;
+      align-items: center;
+    }
+    .az-toolbar-visual .az-tb-sep {
+      width: 1px;
+      height: 32px;
+      background: #d0d5f7;
+      margin: 0 4px;
+    }
+    .az-toolbar-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .az-toolbar-btn-wrap img {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      border: 1px solid #e0e3f0;
+      background: #fff;
+      padding: 2px;
+      cursor: default;
+      transition: box-shadow 0.15s;
+    }
+    .az-toolbar-btn-wrap img:hover {
+      box-shadow: 0 2px 8px rgba(102,126,234,0.3);
+    }
+    .az-toolbar-btn-wrap span {
+      font-size: 9px;
+      color: #888;
+      max-width: 56px;
+      text-align: center;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    /* ========== TABLES ========== */
+    .az-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .az-table th {
+      background: #f8f9ff;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid #e8ecff;
+    }
+    .az-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0f2ff;
+      vertical-align: top;
+    }
+    .az-table tbody tr:hover { background: #fafbff; }
+    .az-table-responsive { overflow-x: auto; }
+    .az-table-comparison .az-check { color: #27ae60; text-align: center; font-weight: 700; font-size: 16px; }
+    .az-table-comparison .az-cross { color: #e74c3c; text-align: center; font-weight: 700; font-size: 16px; }
+    .az-table-comparison th:not(:first-child),
+    .az-table-comparison td:not(:first-child) { text-align: center; }
+
+    /* ========== ICON in TABLE ========== */
+    .az-table td img.az-icon-sm {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    /* ========== STEPS ========== */
+    .az-steps { margin: 12px 0; }
+    .az-step {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+    .az-step-num, .az-step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .az-step-content {
+      flex: 1;
+      padding-top: 3px;
+    }
+    .az-step-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    /* ========== CALLOUT BOXES ========== */
+    .az-tip, .az-warning, .az-note {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .az-tip {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+    }
+    .az-warning {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #795548;
+    }
+    .az-note {
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      color: #1565c0;
+    }
+
+    /* ========== FLOWCHART ========== */
+    .az-flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+    .az-flow-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #fff;
+      border: 2px solid #e8ecff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      width: 100%;
+      max-width: 600px;
+      transition: border-color 0.2s;
+    }
+    .az-flow-step:hover {
+      border-color: #667eea;
+      box-shadow: 0 4px 12px rgba(102,126,234,0.15);
+    }
+    .az-flow-step-final {
+      border-color: #667eea;
+      background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05));
+    }
+    .az-flow-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .az-flow-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
+    .az-flow-content { flex: 1; }
+    .az-flow-title {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .az-flow-desc {
+      font-size: 13px;
+      color: #666;
+    }
+    .az-flow-arrow {
+      text-align: center;
+      color: #667eea;
+      font-size: 20px;
+      padding: 4px 0;
+    }
+
+    /* ========== BADGES ========== */
+    .az-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .az-badge-group {
+      background: #e8ecff;
+      color: #667eea;
+    }
+    .az-badge-danger {
+      background: #fce4ec;
+      color: #c62828;
+    }
+    .az-badge-green {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    /* ========== TIP BLOCK (for mistakes) ========== */
+    .az-tip-block {
+      border: 1px solid #e8ecff;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .az-tip-block-header {
+      padding: 10px 16px;
+      background: #fafbff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #e8ecff;
+    }
+    .az-tip-block-body {
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+
+    /* ========== CODE BLOCK ========== */
+    .az-code-block {
+      background: #f4f4f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    pre {
+      background: #f4f4f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 8px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* ========== KBD ========== */
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #f4f4f8;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* ========== TEXT HELPERS ========== */
+    .az-text-success { color: #27ae60; }
+
+    /* ========== KEYBOARD SHORTCUT TABLE ========== */
+    .az-kbd-table td:first-child {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0d5f7; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #667eea; }
+
+    /* ========== PRINT ========== */
+    @media print {
+      .az-sidebar { display: none; }
+      .az-main { margin-left: 0; max-width: 100%; }
+      .az-hero { break-inside: avoid; }
+      .az-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    }
+
+    /* ========== MOBILE ========== */
+    @media (max-width: 768px) {
+      .az-sidebar { display: none; }
+      .az-main { margin-left: 0; padding: 16px; }
+    }
+
+    /* ========== SEARCH HIGHLIGHT ========== */
+    .az-search-match { background: #fff176; border-radius: 2px; padding: 0 2px; }
+    .az-card.az-search-hidden { display: none; }
+
+    /* ========== BACK TO TOP ========== */
+    .az-back-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 50;
+    }
+    .az-back-top.visible { opacity: 1; }
+  </style>
+</head>
+<body class="lang-vi">
+
+<div class="az-layout">
+  <!-- ========== SIDEBAR ========== -->
+  <nav class="az-sidebar">
+    <div class="az-sidebar-header">
+      <div class="az-sidebar-brand">Az Solution</div>
+      <div class="az-sidebar-subtitle">
+        <span class="vi">Hướng Dẫn Sử Dụng</span>
+        <span class="en">User Guide</span>
+      </div>
+    </div>
+
+    <div class="az-sidebar-controls">
+      <button class="az-lang-btn active" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="az-lang-btn" onclick="setLang('en')">English</button>
+    </div>
+
+    <div class="az-search-box">
+      <input type="text" class="az-search-input" id="searchInput"
+        placeholder="Tìm kiếm... / Search..."
+        oninput="handleSearch(this.value)">
+    </div>
+
+    <div class="az-sidebar-nav" id="sidebarNav">
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#getting-started">
+          <span class="az-nav-num">1</span>
+          <span class="vi">Bắt Đầu Sử Dụng</span><span class="en">Getting Started</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#sys-req"><span class="vi">Yêu cầu hệ thống</span><span class="en">System Requirements</span></a>
+          <a class="az-nav-link" href="#installation"><span class="vi">Cài đặt plugin</span><span class="en">Installation</span></a>
+          <a class="az-nav-link" href="#uninstall"><span class="vi">Gỡ cài đặt</span><span class="en">Uninstall</span></a>
+          <a class="az-nav-link" href="#license-activation"><span class="vi">Kích hoạt bản quyền</span><span class="en">License Activation</span></a>
+          <a class="az-nav-link" href="#interface-overview"><span class="vi">Tổng quan giao diện</span><span class="en">Interface Overview</span></a>
+        </div>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#workflow">
+          <span class="az-nav-num">2</span>
+          <span class="vi">Quy Trình Làm Việc</span><span class="en">Workflow</span>
+        </a>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#panel-management">
+          <span class="az-nav-num">3</span>
+          <span class="vi">Quản Lý Tấm</span><span class="en">Panel Management</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#rename-panel"><span class="vi">Đổi Tên Tấm</span><span class="en">Rename Panel</span></a>
+          <a class="az-nav-link" href="#add-label"><span class="vi">Gán Nhãn</span><span class="en">Add Label</span></a>
+          <a class="az-nav-link" href="#clean-label"><span class="vi">Xóa Nhãn</span><span class="en">Clean Label</span></a>
+          <a class="az-nav-link" href="#rotate-label"><span class="vi">Xoay Vân</span><span class="en">Rotate Label</span></a>
+          <a class="az-nav-link" href="#flip-label"><span class="vi">Đảo Nhãn</span><span class="en">Flip Label</span></a>
+          <a class="az-nav-link" href="#switch-rotation"><span class="vi">Đổi Chế Độ Xoay</span><span class="en">Switch Rotation</span></a>
+          <a class="az-nav-link" href="#reset-grain"><span class="vi">Sửa Vân Gỗ</span><span class="en">Reset Grain</span></a>
+          <a class="az-nav-link" href="#az-explode"><span class="vi">Nổ Nhóm</span><span class="en">AzExplode</span></a>
+        </div>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#edge-banding">
+          <span class="az-nav-num">4</span>
+          <span class="vi">Dán Cạnh</span><span class="en">Edge Banding</span>
+        </a>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#fittings">
+          <span class="az-nav-num">5</span>
+          <span class="vi">Liên Kết</span><span class="en">Fittings</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#fittings-link"><span class="vi">Liên Kết Tấm</span><span class="en">Fittings Link</span></a>
+          <a class="az-nav-link" href="#fittings-special"><span class="vi">Liên Kết Đặc Biệt</span><span class="en">Fittings Special</span></a>
+          <a class="az-nav-link" href="#fittings-remove"><span class="vi">Gỡ & Đảo</span><span class="en">Remove & Flip</span></a>
+        </div>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#export-nesting">
+          <span class="az-nav-num">6</span>
+          <span class="vi">Xuất File & Nesting</span><span class="en">Export & Nesting</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#export-dxf"><span class="vi">Xuất DXF</span><span class="en">Export DXF</span></a>
+          <a class="az-nav-link" href="#run-nesting"><span class="vi">Chạy Nesting</span><span class="en">Run Nesting</span></a>
+          <a class="az-nav-link" href="#gcode-output"><span class="vi">G-code</span><span class="en">G-code</span></a>
+        </div>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#report-settings">
+          <span class="az-nav-num">7</span>
+          <span class="vi">Báo Cáo & Cài Đặt</span><span class="en">Report & Settings</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#report"><span class="vi">Báo Cáo</span><span class="en">Report</span></a>
+          <a class="az-nav-link" href="#settings"><span class="vi">Cài Đặt</span><span class="en">Settings</span></a>
+        </div>
+      </div>
+      <div class="az-nav-section">
+        <a class="az-nav-link" href="#license">
+          <span class="az-nav-num">8</span>
+          <span class="vi">Quản Lý License</span><span class="en">License</span>
+        </a>
+        <div class="az-nav-sub">
+          <a class="az-nav-link" href="#license-tiers"><span class="vi">Các Gói</span><span class="en">Tiers</span></a>
+          <a class="az-nav-link" href="#license-troubleshoot"><span class="vi">Xử Lý Sự Cố</span><span class="en">Troubleshooting</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN ========== -->
+  <main class="az-main">
+    <!-- HERO -->
+    <div class="az-hero">
+      <h1>Az Solution</h1>
+      <p>
+        <span class="vi">Hướng dẫn sử dụng đầy đủ — Plugin tối ưu hóa nesting cho SketchUp</span>
+        <span class="en">Complete User Guide — Nesting Optimization Plugin for SketchUp</span>
+      </p>
+      <span class="az-hero-version">v1.5.0</span>
+    </div>
+
+<!-- ==================== SECTION 1: GETTING STARTED ==================== -->
+<section id="getting-started" class="az-section">
+  <h2 class="az-section-title">
+    <span class="vi">1. Bắt Đầu Sử Dụng</span>
+    <span class="en">1. Getting Started</span>
+  </h2>
+
+  <!-- 1.1 System Requirements -->
+  <div class="az-card" id="sys-req">
+    <h3>
+      <span class="vi">1.1 Yêu Cầu Hệ Thống</span>
+      <span class="en">1.1 System Requirements</span>
+    </h3>
+    <table class="az-table">
+      <thead>
+        <tr>
+          <th><span class="vi">Thành phần</span><span class="en">Component</span></th>
+          <th><span class="vi">Yêu cầu tối thiểu</span><span class="en">Minimum</span></th>
+          <th><span class="vi">Khuyến nghị</span><span class="en">Recommended</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="vi">Hệ điều hành</span><span class="en">OS</span></td>
+          <td>Windows 10 (64-bit)</td>
+          <td>Windows 11 (64-bit)</td>
+        </tr>
+        <tr>
+          <td>SketchUp</td>
+          <td>SketchUp Pro 2023, 2024, 2025</td>
+          <td>SketchUp Pro 2023 (v23.1+)</td>
+        </tr>
+        <tr>
+          <td>RAM</td>
+          <td>8 GB</td>
+          <td>16 GB+</td>
+        </tr>
+        <tr>
+          <td><span class="vi">Ổ cứng</span><span class="en">Storage</span></td>
+          <td>100 MB</td>
+          <td>500 MB+</td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td colspan="2"><span class="vi">Cần cho kích hoạt license và cập nhật</span><span class="en">Required for license activation and updates</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="az-note">
+      <strong><span class="vi">Lưu ý:</span><span class="en">Note:</span></strong>
+      <span class="vi">Az Solution hỗ trợ SketchUp Pro <strong>2023, 2024, 2025</strong> trên Windows. Chạy tốt nhất trên <strong>SketchUp 2023</strong>. Phiên bản macOS chưa khả dụng.</span>
+      <span class="en">Az Solution supports SketchUp Pro <strong>2023, 2024, 2025</strong> on Windows. Best performance on <strong>SketchUp 2023</strong>. macOS is not yet available.</span>
+    </div>
+  </div>
+
+  <!-- 1.2 Installation -->
+  <div class="az-card" id="installation">
+    <h3>
+      <span class="vi">1.2 Cài Đặt Plugin</span>
+      <span class="en">1.2 Installation</span>
+    </h3>
+    <div class="az-steps">
+      <div class="az-step">
+        <div class="az-step-num">1</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Mở SketchUp</span><span class="en">Open SketchUp</span></div>
+          <p><span class="vi">Khởi động SketchUp Pro (2023 / 2024 / 2025).</span><span class="en">Launch SketchUp Pro (2023 / 2024 / 2025).</span></p>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">2</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Mở Extension Manager</span><span class="en">Open Extension Manager</span></div>
+          <p><span class="vi">Vào menu <strong>Window > Extension Manager</strong>.</span><span class="en">Go to <strong>Window > Extension Manager</strong>.</span></p>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">3</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Cài đặt Extension</span><span class="en">Install Extension</span></div>
+          <p><span class="vi">Nhấn nút <strong>"Install Extension"</strong> → chọn file <code>Azsolution.rbz</code> đã tải về.</span><span class="en">Click <strong>"Install Extension"</strong> → select the downloaded <code>Azsolution.rbz</code> file.</span></p>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">4</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Xác nhận cài đặt</span><span class="en">Confirm Installation</span></div>
+          <p><span class="vi">SketchUp hỏi xác nhận → nhấn <strong>"Yes"</strong>. Plugin tự động cài đặt và thanh công cụ Az Solution xuất hiện.</span><span class="en">SketchUp asks for confirmation → click <strong>"Yes"</strong>. Plugin auto-installs and Az Solution toolbar appears.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-warning">
+      <strong><span class="vi">Cảnh báo:</span><span class="en">Warning:</span></strong>
+      <span class="vi">Không chỉnh sửa hoặc đổi tên file plugin. Điều này gây lỗi kiểm tra toàn vẹn.</span>
+      <span class="en">Do not edit or rename plugin files. This causes integrity check failures.</span>
+    </div>
+
+  </div>
+
+  <!-- 1.3 Uninstall -->
+  <div class="az-card" id="uninstall">
+    <h3>
+      <span class="vi">1.3 Gỡ Cài Đặt (Xóa Sạch)</span>
+      <span class="en">1.3 Uninstall (Clean Removal)</span>
+    </h3>
+    <p><span class="vi">Nếu cần gỡ bỏ hoặc cài lại từ đầu, thực hiện các bước sau:</span><span class="en">To uninstall or do a fresh reinstall, follow these steps:</span></p>
+    <div class="az-steps">
+      <div class="az-step">
+        <div class="az-step-num">1</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Đóng SketchUp</span><span class="en">Close SketchUp</span></div>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">2</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Mở thư mục Plugins</span><span class="en">Open Plugins Folder</span></div>
+          <p><span class="vi">Nhấn <kbd>Win + R</kbd>, dán đường dẫn và nhấn Enter:</span><span class="en">Press <kbd>Win + R</kbd>, paste the path and press Enter:</span></p>
+          <div class="az-code-block"><code>%AppData%\SketchUp\SketchUp 2023\SketchUp\Plugins\</code></div>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">3</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Xóa các thư mục và tệp sau (nếu có)</span><span class="en">Delete these folders and files (if present)</span></div>
+          <p><span class="vi"><strong>Thư mục:</strong></span><span class="en"><strong>Folders:</strong></span></p>
+          <ul>
+            <li><code>Nesting/</code></li>
+            <li><code>Azdata/</code></li>
+            <li><code>Azsolution/</code></li>
+          </ul>
+          <p><span class="vi"><strong>Tệp:</strong></span><span class="en"><strong>Files:</strong></span></p>
+          <ul>
+            <li><code>Nesting.rb</code></li>
+            <li><code>Azsolution.rb</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">4</div>
+        <div class="az-step-content">
+          <div class="az-step-title"><span class="vi">Cài lại</span><span class="en">Reinstall</span></div>
+          <p><span class="vi">Tải file <code>.rbz</code> mới nhất và cài đặt theo hướng dẫn ở trên.</span><span class="en">Download the latest <code>.rbz</code> file and install following the steps above.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 License Activation -->
+  <div class="az-card" id="license-activation">
+    <h3>
+      <img src="icons/license_32.png" class="az-icon" alt="License">
+      <span class="vi">1.4 Kích Hoạt Bản Quyền</span>
+      <span class="en">1.4 License Activation</span>
+    </h3>
+    <div class="az-steps">
+      <div class="az-step">
+        <div class="az-step-num">1</div>
+        <div class="az-step-content">
+          <p><span class="vi">Nhấn nút <img src="icons/license_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>License Manager</strong> trên toolbar hoặc menu <strong>Plugins > Az Solution > License Manager</strong>.</span><span class="en">Click <img src="icons/license_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>License Manager</strong> on toolbar or <strong>Plugins > Az Solution > License Manager</strong>.</span></p>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">2</div>
+        <div class="az-step-content">
+          <p><span class="vi"><strong>Đăng ký</strong> nếu chưa có tài khoản, hoặc <strong>Đăng nhập</strong> nếu đã có.</span><span class="en"><strong>Register</strong> if new, or <strong>Login</strong> with existing account.</span></p>
+        </div>
+      </div>
+      <div class="az-step">
+        <div class="az-step-num">3</div>
+        <div class="az-step-content">
+          <p><span class="vi">Chọn gói license và kích hoạt. Tính năng được mở khóa ngay lập tức.</span><span class="en">Select license tier and activate. Features are unlocked immediately.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="az-tip"><strong><span class="vi">Dùng thử miễn phí:</span><span class="en">Free trial:</span></strong> <span class="vi">Khi đăng ký lần đầu, bạn được dùng thử <strong>7 ngày miễn phí</strong> với đầy đủ tính năng. Xem chi tiết các gói tại <a href="#license-tiers">mục 8 — Quản Lý License</a>.</span><span class="en">First-time users get a <strong>7-day free trial</strong> with all features. See tier details at <a href="#license-tiers">Section 8 — License</a>.</span></div>
+    <div class="az-note"><strong><span class="vi">Ngoại tuyến:</span><span class="en">Offline:</span></strong> <span class="vi">License được lưu cục bộ trong <strong>1 ngày</strong>. Sau đó cần kết nối Internet để xác thực lại.</span><span class="en">License is cached locally for <strong>1 day</strong>. After that, Internet connection is required to re-verify.</span></div>
+  </div>
+
+  <!-- 1.5 Interface Overview -->
+  <div class="az-card" id="interface-overview">
+    <h3>
+      <span class="vi">1.5 Tổng Quan Giao Diện</span>
+      <span class="en">1.5 Interface Overview</span>
+    </h3>
+    <p><span class="vi">Thanh công cụ Az Solution gồm <strong>16 nút</strong> chia thành 5 nhóm chức năng:</span><span class="en">Az Solution toolbar has <strong>16 buttons</strong> in 5 functional groups:</span></p>
+
+    <!-- VISUAL TOOLBAR -->
+    <div class="az-toolbar-visual">
+      <div class="az-toolbar-btn-wrap"><img src="icons/rename_32.png" alt="Rename"><span>Rename</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/banding_32.png" alt="Banding"><span>Banding</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/fittings_link_32.png" alt="FitLink"><span>Fit Link</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/fittings_special_32.png" alt="FitSpec"><span>Fit Special</span></div>
+      <div class="az-tb-sep"></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/addlabel_32.png" alt="AddLabel"><span>Add Label</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/cleanlabel_32.png" alt="Clean"><span>Clean</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/rotatelabel_32.png" alt="Rotate"><span>Rotate</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/fliplabel_32.png" alt="Flip"><span>Flip</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/switchrotation_32.png" alt="Switch"><span>Switch</span></div>
+      <div class="az-tb-sep"></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/export_32.png" alt="Export"><span>Export</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/nesting_32.png" alt="Nesting"><span>Nesting</span></div>
+      <div class="az-tb-sep"></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/resetgrain_32.png" alt="Reset"><span>Reset Grain</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/az_explode_32.png" alt="Explode"><span>AzExplode</span></div>
+      <div class="az-tb-sep"></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/azs_stats_32.png" alt="Report"><span>Report</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/settings_32.png" alt="Settings"><span>Settings</span></div>
+      <div class="az-toolbar-btn-wrap"><img src="icons/license_32.png" alt="License"><span>License</span></div>
+    </div>
+
+    <table class="az-table">
+      <thead>
+        <tr>
+          <th><span class="vi">Nhóm</span><span class="en">Group</span></th>
+          <th><span class="vi">Nút</span><span class="en">Button</span></th>
+          <th><span class="vi">Chức năng</span><span class="en">Function</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><span class="az-badge az-badge-group"><span class="vi">Thiết Lập</span><span class="en">Setup</span></span></td>
+          <td><img src="icons/rename_32.png" class="az-icon-sm"> Rename Panel</td>
+          <td><span class="vi">Đổi tên hàng loạt cho các tấm panel</span><span class="en">Batch rename panels with preset patterns</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/banding_32.png" class="az-icon-sm"> Edge Banding</td>
+          <td><span class="vi">Gán chỉ dẫn dán cạnh cho tấm</span><span class="en">Assign veneer tape to panel edges</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/fittings_link_32.png" class="az-icon-sm"> Fittings Link</td>
+          <td><span class="vi">Gắn liên kết cho 2 tấm vuông góc (cam lock, bản lề)</span><span class="en">Link perpendicular panels (cam locks, hinges)</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/fittings_special_32.png" class="az-icon-sm"> Fittings Special</td>
+          <td><span class="vi">4 công cụ đặc biệt: Face-Face, Face-Thickness, VBit, Add Circle</span><span class="en">4 special tools: Face-Face, Face-Thickness, VBit, Add Circle</span></td>
+        </tr>
+        <tr>
+          <td rowspan="5"><span class="az-badge az-badge-group"><span class="vi">Nhãn</span><span class="en">Labels</span></span></td>
+          <td><img src="icons/addlabel_32.png" class="az-icon-sm"> Add Label</td>
+          <td><span class="vi">Gán nhãn nhận diện (mã ID, mũi tên hướng vân, tên)</span><span class="en">Add ID labels (diamond code, grain arrow, name)</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/cleanlabel_32.png" class="az-icon-sm"> Clean Label</td>
+          <td><span class="vi">Xóa nhãn hiển thị, giữ nguyên dữ liệu</span><span class="en">Remove visual labels, keep data</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/rotatelabel_32.png" class="az-icon-sm"> Rotate Label</td>
+          <td><span class="vi">Xoay hướng vân gỗ (90° mỗi lần)</span><span class="en">Rotate grain direction (90° per step)</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/fliplabel_32.png" class="az-icon-sm"> Flip Label</td>
+          <td><span class="vi">Đảo nhãn sang mặt đối diện</span><span class="en">Move label to opposite face</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/switchrotation_32.png" class="az-icon-sm"> Switch Rotation</td>
+          <td><span class="vi">Chuyển chế độ xoay vân: 2 góc (gỗ) ↔ 4 góc (MDF)</span><span class="en">Toggle rotation mode: 2-angle (wood) ↔ 4-angle (MDF)</span></td>
+        </tr>
+        <tr>
+          <td rowspan="2"><span class="az-badge az-badge-group"><span class="vi">Xuất</span><span class="en">Export</span></span></td>
+          <td><img src="icons/export_32.png" class="az-icon-sm"> Export DXF</td>
+          <td><span class="vi">Xuất file DXF 2D, phân nhóm theo vật liệu</span><span class="en">Export 2D DXF files, grouped by material</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/nesting_32.png" class="az-icon-sm"> Run Nesting</td>
+          <td><span class="vi">Tối ưu xếp hình + tạo G-code cho CNC</span><span class="en">Optimize panel layout + generate CNC G-code</span></td>
+        </tr>
+        <tr>
+          <td rowspan="2"><span class="az-badge az-badge-group"><span class="vi">Xử Lý Tấm</span><span class="en">Panel Tools</span></span></td>
+          <td><img src="icons/resetgrain_32.png" class="az-icon-sm"> Reset Grain</td>
+          <td><span class="vi">Đặt lại vân gỗ bị méo sau scale/flip</span><span class="en">Fix distorted grain after scale/flip</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/az_explode_32.png" class="az-icon-sm"> AzExplode</td>
+          <td><span class="vi">Nổ nhóm lồng nhau, giữ nguyên nhãn + dán cạnh</span><span class="en">Explode nested groups, preserve labels + banding</span></td>
+        </tr>
+        <tr>
+          <td rowspan="3"><span class="az-badge az-badge-group"><span class="vi">Hệ Thống</span><span class="en">System</span></span></td>
+          <td><img src="icons/azs_stats_32.png" class="az-icon-sm"> Report</td>
+          <td><span class="vi">Báo cáo chi phí, dán cạnh, tủ, phế liệu</span><span class="en">Cost, banding, cabinet, waste reports</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/settings_32.png" class="az-icon-sm"> Settings</td>
+          <td><span class="vi">Cài đặt plugin: nhãn, G-code, nesting, dán cạnh</span><span class="en">Plugin settings: labels, G-code, nesting, banding</span></td>
+        </tr>
+        <tr>
+          <td><img src="icons/license_32.png" class="az-icon-sm"> License Manager</td>
+          <td><span class="vi">Quản lý bản quyền, kích hoạt, đăng nhập</span><span class="en">License management, activation, login</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><span class="vi">Tất cả chức năng cũng truy cập được qua menu <strong>Plugins > Az Solution</strong> và menu chuột phải.</span><span class="en">All features also accessible via <strong>Plugins > Az Solution</strong> menu and right-click context menu.</span></p>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: WORKFLOW ==================== -->
+<section id="workflow" class="az-section">
+  <h2 class="az-section-title">
+    <span class="vi">2. Quy Trình Làm Việc</span>
+    <span class="en">2. Workflow Overview</span>
+  </h2>
+
+  <div class="az-card">
+    <h3><span class="vi">2.1 Quy Trình Tổng Quan</span><span class="en">2.1 Typical Workflow</span></h3>
+    <p><span class="vi">Từ mô hình 3D đến file gia công CNC:</span><span class="en">From 3D model to CNC-ready output:</span></p>
+
+    <div class="az-flowchart">
+      <div class="az-flow-step">
+        <div class="az-flow-number">1</div>
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Chuẩn Bị Mô Hình</span><span class="en">Prepare Model</span></div>
+          <div class="az-flow-desc"><span class="vi">Thiết kế trong SketchUp. Mỗi tấm ván phải là <strong>Group</strong> riêng biệt. Đặt đơn vị <strong>mm</strong>.</span><span class="en">Design in SketchUp. Each panel must be a separate <strong>Group</strong>. Set units to <strong>mm</strong>.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">2</div>
+        <img src="icons/rename_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Đặt Tên Tấm</span><span class="en">Rename Panels</span></div>
+          <div class="az-flow-desc"><span class="vi">Gán tên, vật liệu, tủ cho mỗi tấm — bước <strong>bắt buộc</strong> đầu tiên.</span><span class="en">Assign name, material, cabinet to each panel — <strong>required</strong> first step.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">3</div>
+        <img src="icons/banding_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Dán Cạnh</span><span class="en">Edge Banding</span></div>
+          <div class="az-flow-desc"><span class="vi">Click chọn cạnh cần dán veneer. Hỗ trợ "Band Exposed" tự động.</span><span class="en">Click edges for veneer tape. "Band Exposed" auto-detects visible edges.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">4</div>
+        <img src="icons/fittings_link_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Liên Kết Phụ Kiện</span><span class="en">Fittings</span></div>
+          <div class="az-flow-desc"><span class="vi">Liên kết bản lề, cam lock, dowel, lỗ khoan giữa các tấm.</span><span class="en">Link hinges, cam locks, dowels, drill holes between panels.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">5</div>
+        <img src="icons/addlabel_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Thêm Nhãn</span><span class="en">Add Labels</span></div>
+          <div class="az-flow-desc"><span class="vi">Gán nhãn nhận diện: mã ID hình thoi, mũi tên hướng vân, tên tấm.</span><span class="en">Add identification: diamond ID code, grain arrow, panel name.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">6</div>
+        <img src="icons/export_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Xuất DXF</span><span class="en">Export DXF</span></div>
+          <div class="az-flow-desc"><span class="vi">Xuất file DXF 2D, tự động phân nhóm theo vật liệu + độ dày.</span><span class="en">Export 2D DXF files, auto-grouped by material + thickness.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step">
+        <div class="az-flow-number">7</div>
+        <img src="icons/nesting_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Chạy Nesting</span><span class="en">Run Nesting</span></div>
+          <div class="az-flow-desc"><span class="vi">Tối ưu xếp hình trên tấm phôi + tự động tạo G-code cho CNC.</span><span class="en">Optimize panel arrangement on sheets + auto-generate G-code for CNC.</span></div>
+        </div>
+      </div>
+      <div class="az-flow-arrow">&#8595;</div>
+      <div class="az-flow-step az-flow-step-final">
+        <div class="az-flow-number">8</div>
+        <img src="icons/azs_stats_32.png" class="az-flow-icon" alt="">
+        <div class="az-flow-content">
+          <div class="az-flow-title"><span class="vi">Báo Cáo</span><span class="en">Report</span></div>
+          <div class="az-flow-desc"><span class="vi">Xem BOM, kết quả nesting, tỷ lệ phế liệu, xuất Excel.</span><span class="en">View BOM, nesting results, waste ratios, export to Excel.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="az-card">
+    <h3><span class="vi">2.2 Lời Khuyên Cho Người Mới</span><span class="en">2.2 Tips for Beginners</span></h3>
+    <div class="az-tip"><strong><span class="vi">Bước đầu tiên:</span><span class="en">First step:</span></strong> <span class="vi">Trước khi bắt đầu dự án, hãy mở <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings</strong> để cài kích thước tấm phôi, đường kính dao cắt, và thư mục xuất file phù hợp với xưởng của bạn. Xem chi tiết tại <a href="#settings">mục 7.2 — Cài Đặt</a>.</span><span class="en">Before starting a project, open <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings</strong> to configure sheet size, cutter diameter, and output directory for your workshop. See <a href="#settings">Section 7.2 — Settings</a>.</span></div>
+
+    <div class="az-tip-block">
+      <div class="az-tip-block-header">
+        <span class="az-badge az-badge-green">#1</span>
+        <span class="vi">Rename Panel trước khi làm gì khác</span><span class="en">Rename Panel before anything else</span>
+      </div>
+      <div class="az-tip-block-body">
+        <p><span class="vi">Nên Rename Panel trước khi thực hiện — mọi thao tác khác phụ thuộc vào thông tin tấm (dán cạnh, gắn liên kết, dán nhãn...).</span><span class="en">Run Rename Panel first — other operations depend on panel info (banding, fittings, labels...).</span></p>
+      </div>
+    </div>
+
+    <div class="az-tip-block">
+      <div class="az-tip-block-header">
+        <span class="az-badge az-badge-green">#2</span>
+        <span class="vi">Kiểm tra hướng vân trước nesting</span><span class="en">Check grain direction before nesting</span>
+      </div>
+      <div class="az-tip-block-body">
+        <p><span class="vi">Dùng <img src="icons/resetgrain_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Reset Grain</strong> và <img src="icons/switchrotation_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Switch Rotation</strong> để đảm bảo hướng vân đúng trước khi chạy nesting.</span><span class="en">Use <img src="icons/resetgrain_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Reset Grain</strong> and <img src="icons/switchrotation_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Switch Rotation</strong> to ensure correct grain before running nesting.</span></p>
+      </div>
+    </div>
+
+    <div class="az-tip-block">
+      <div class="az-tip-block-header">
+        <span class="az-badge az-badge-green">#3</span>
+        <span class="vi">Mỗi tấm phải là Group riêng</span><span class="en">Each panel must be a separate Group</span>
+      </div>
+      <div class="az-tip-block-body">
+        <p><span class="vi">Plugin chỉ nhận diện các <strong>Group</strong> trong mô hình. Để tạo Group: chọn các mặt + cạnh của tấm → chuột phải → <strong>Make Group</strong>. Nếu đã lỡ lồng nhiều Group, dùng <img src="icons/az_explode_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>AzExplode</strong> để tách ra.</span><span class="en">Plugin only recognizes <strong>Groups</strong>. To create a Group: select faces + edges → right-click → <strong>Make Group</strong>. If groups are nested, use <img src="icons/az_explode_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>AzExplode</strong> to separate them.</span></p>
+      </div>
+    </div>
+
+    <div class="az-tip-block">
+      <div class="az-tip-block-header">
+        <span class="az-badge az-badge-green">#4</span>
+        <span class="vi">Gán vật liệu (Material) cho mỗi tấm</span><span class="en">Assign Material to each panel</span>
+      </div>
+      <div class="az-tip-block-body">
+        <p><span class="vi">Plugin dùng vật liệu SketchUp để phân nhóm khi nesting và báo cáo. Cách gán: chọn tấm → mở <strong>Materials</strong> (phím <kbd>B</kbd>) → chọn vật liệu → click lên tấm. <strong>Tấm không có vật liệu sẽ bị bỏ qua</strong> khi xuất DXF và nesting.</span><span class="en">Plugin uses SketchUp materials to group panels for nesting and reports. To assign: select panel → open <strong>Materials</strong> (press <kbd>B</kbd>) → pick material → click panel. <strong>Panels without material are skipped</strong> during DXF export and nesting.</span></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: PANEL MANAGEMENT ==================== -->
+<section id="panel-management" class="az-section">
+  <h2 class="az-section-title">
+    <span class="vi">3. Quản Lý Tấm</span><span class="en">3. Panel Management</span>
+  </h2>
+  <p class="az-section-intro">
+    <span class="vi">Các công cụ quản lý tấm — đổi tên, gán nhãn, điều chỉnh hướng vân, xử lý tấm trước khi xuất nesting.</span>
+    <span class="en">Panel management tools — rename, label, grain adjustment, panel preparation before nesting export.</span>
+  </p>
+
+  <!-- 3.1 Rename Panel -->
+  <div class="az-card" id="rename-panel">
+    <h3>
+      <img src="icons/rename_32.png" class="az-icon" alt="Rename">
+      <span class="vi">3.1 Rename Panel — Đổi Tên Tấm</span><span class="en">3.1 Rename Panel</span>
+    </h3>
+    <p><span class="vi">Đổi tên hàng loạt theo mẫu preset. Giao diện 2 cột: trái = danh sách tấm đang chọn, phải = bảng nút đặt tên + thao tác.</span><span class="en">Batch rename with preset patterns. 2-column layout: left = selected parts list, right = naming buttons + actions.</span></p>
+
+    <!-- MOCKUP -->
+    <div style="border:1px solid #e8ecff; border-radius:10px; overflow:hidden; margin:16px 0; font-family:Cambria,'Segoe UI',sans-serif; font-size:11px; background:#f0f2ff;">
+      <!-- Title bar -->
+      <div style="background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:8px 14px; font-size:12px; font-weight:600;">Rename Panel - Đổi Tên Tấm</div>
+      <div style="display:flex; min-height:280px;">
+        <!-- LEFT PANEL -->
+        <div style="width:180px; border-right:3px solid #e8ecff; background:#fff; display:flex; flex-direction:column; padding:8px;">
+          <!-- Cabinet input -->
+          <div style="margin-bottom:8px;">
+            <div style="font-size:10px; color:#667eea; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Tên Cabinet <span style="float:right;cursor:pointer;color:#999;">✕</span></div>
+            <input type="text" value="BếpDưới01" readonly style="width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:11px;font-family:inherit;background:#fafbff;">
+          </div>
+          <!-- Parts list -->
+          <div style="flex:1;border:1px solid #e8ecff;border-radius:6px;overflow:hidden;">
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;padding:6px 8px;background:#f8f9ff;border-bottom:1px solid #e8ecff;">Parts đang chọn <span style="background:#e8ecff;border-radius:8px;padding:1px 5px;font-size:9px;color:#667eea;">5</span></div>
+            <div style="padding:2px 0;">
+              <div style="padding:3px 8px;font-size:10px;color:#777;"><span style="color:#bbb;font-size:9px;">1.</span> HồngTrái</div>
+              <div style="padding:3px 8px;font-size:10px;background:#ede9fe;color:#667eea;font-weight:600;"><span style="color:#667eea;font-size:9px;">2.</span> HồngGiữa</div>
+              <div style="padding:3px 8px;font-size:10px;color:#777;"><span style="color:#bbb;font-size:9px;">3.</span> HồngPhải</div>
+              <div style="padding:3px 8px;font-size:10px;color:#777;"><span style="color:#bbb;font-size:9px;">4.</span> VáchNgang</div>
+              <div style="padding:3px 8px;font-size:10px;color:#777;"><span style="color:#bbb;font-size:9px;">5.</span> Đáy</div>
+            </div>
+          </div>
+          <button style="margin-top:6px;width:100%;padding:4px;border:1px solid #ddd;border-radius:4px;background:#fff;font-size:10px;color:#667eea;cursor:default;font-family:inherit;">↻ Cập nhật</button>
+        </div>
+        <!-- RIGHT PANEL -->
+        <div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;background:#fff;">
+          <!-- Preset + Preview -->
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select style="flex:1;padding:3px 6px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-family:inherit;"><option>Bếp</option></select>
+            <div style="width:22px;height:22px;border:1px solid #ddd;border-radius:4px;text-align:center;line-height:22px;font-size:10px;color:#667eea;cursor:default;">⚙</div>
+            <div style="flex:2;padding:4px 8px;background:#f8f9ff;border-radius:4px;font-size:11px;border:1px solid #e8ecff;">
+              <span style="color:#667eea;font-weight:600;">[BếpDưới01]</span> <span style="color:#333;">HồngGiữa</span> <span style="color:#764ba2;">01</span>
+            </div>
+          </div>
+          <!-- Name buttons -->
+          <div style="border:1px solid #e8ecff;border-radius:6px;overflow:hidden;">
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;padding:5px 8px;background:#f8f9ff;border-bottom:1px solid #e8ecff;">Tên tấm</div>
+            <div style="padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:3px;">
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">HồngTrái</div>
+              <div style="padding:3px 6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:4px;text-align:center;font-size:10px;font-weight:600;">HồngGiữa</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">HồngPhải</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">VáchNgang</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">Đáy</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">Lưng</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">Nắp</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">Kệ</div>
+            </div>
+          </div>
+          <!-- Cabinet buttons -->
+          <div style="border:1px solid #e8ecff;border-radius:6px;overflow:hidden;">
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;padding:5px 8px;background:#f8f9ff;border-bottom:1px solid #e8ecff;">Cabinet <span style="float:right;cursor:default;color:#999;font-size:9px;">✕</span></div>
+            <div style="padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:3px;">
+              <div style="padding:3px 6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:4px;text-align:center;font-size:10px;font-weight:600;">BếpDưới01</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">BếpDưới02</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">BếpTrên01</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">BếpTrên02</div>
+            </div>
+          </div>
+          <!-- Suffix buttons -->
+          <div style="border:1px solid #e8ecff;border-radius:6px;overflow:hidden;">
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;padding:5px 8px;background:#f8f9ff;border-bottom:1px solid #e8ecff;">Hậu tố</div>
+            <div style="padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(55px,1fr));gap:3px;">
+              <div style="padding:3px 6px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:4px;text-align:center;font-size:10px;font-weight:600;">01</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">02</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">Kẹp34</div>
+              <div style="padding:3px 6px;border:1px solid #e8ecff;border-radius:4px;text-align:center;font-size:10px;cursor:default;">ChữL</div>
+            </div>
+          </div>
+          <!-- Bottom bar -->
+          <div style="display:flex;gap:4px;align-items:center;padding-top:4px;border-top:1px solid #e8ecff;">
+            <input type="text" placeholder="Tìm..." readonly style="flex:1;padding:3px 6px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-family:inherit;">
+            <span style="color:#999;font-size:10px;">→</span>
+            <input type="text" placeholder="Thay bằng..." readonly style="flex:1;padding:3px 6px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-family:inherit;">
+            <div style="padding:3px 8px;background:#667eea;color:#fff;border-radius:4px;font-size:10px;cursor:default;">Thay</div>
+            <div style="padding:3px 8px;border:1px solid #ddd;border-radius:4px;font-size:10px;color:#667eea;cursor:default;">Undo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4><span class="vi">Cách truy cập</span><span class="en">How to access</span></h4>
+    <p><span class="vi">Toolbar <img src="icons/rename_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> hoặc menu <strong>Plugins > Az Solution > Rename Panel</strong>.</span><span class="en">Toolbar <img src="icons/rename_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> or menu <strong>Plugins > Az Solution > Rename Panel</strong>.</span></p>
+
+    <h4><span class="vi">Giao diện hộp thoại</span><span class="en">Dialog Layout</span></h4>
+    <ul>
+      <li><span class="vi"><strong>Cột trái (210px):</strong> Ô nhập tên Tủ + danh sách tấm đang chọn (tự cập nhật khi đổi selection trong SketchUp)</span><span class="en"><strong>Left column (210px):</strong> Cabinet name input + selected parts list (auto-syncs with SketchUp selection)</span></li>
+      <li><span class="vi"><strong>Cột phải:</strong> Dropdown chọn Preset → lưới nút Tên → lưới nút Tủ (prefix) → lưới nút Suffix → thanh Tìm & Thay</span><span class="en"><strong>Right column:</strong> Preset dropdown → Name button grid → Cabinet (prefix) grid → Suffix grid → Find & Replace bar</span></li>
+    </ul>
+
+    <h4><span class="vi">Các bước thao tác</span><span class="en">Step-by-step</span></h4>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Chọn các tấm cần đổi tên trong SketchUp (<kbd>Ctrl+A</kbd> = chọn tất cả).</span><span class="en">Select panels in SketchUp (<kbd>Ctrl+A</kbd> = select all).</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi">Mở Rename Panel — danh sách tấm tự hiện ở cột trái.</span><span class="en">Open Rename Panel — parts list auto-shows on left.</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Chọn <strong>Preset</strong> từ dropdown (VD: "Bếp" cho tủ bếp).</span><span class="en">Select <strong>Preset</strong> from dropdown (e.g., "Kitchen").</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi">Nhấn nút <strong>Tên</strong> (VD: "HồngTrái") → tất cả tấm đang chọn nhận tên này.</span><span class="en">Click <strong>Name</strong> button (e.g., "HồngTrái") → all selected panels get this name.</span></div></div>
+      <div class="az-step"><div class="az-step-num">5</div><div class="az-step-content"><span class="vi">(Tùy chọn) Nhấn nút <strong>Tủ</strong> để thêm prefix tủ (VD: "[BếpDưới01]") và <strong>Suffix</strong> để thêm hậu tố.</span><span class="en">(Optional) Click <strong>Cabinet</strong> button for prefix (e.g., "[BếpDưới01]") and <strong>Suffix</strong> for suffix.</span></div></div>
+      <div class="az-step"><div class="az-step-num">6</div><div class="az-step-content"><span class="vi">Kết quả tên: <code>[BếpDưới01] HồngTrái 01</code>. Xem live preview trên thanh trên cùng.</span><span class="en">Result: <code>[BếpDưới01] HồngTrái 01</code>. See live preview in top bar.</span></div></div>
+    </div>
+
+    <h4><span class="vi">Tính năng nổi bật</span><span class="en">Key Features</span></h4>
+    <ul>
+      <li><span class="vi"><strong>Preset tùy chỉnh:</strong> Nhấn ⚙ để thêm/sửa/xóa preset. Mỗi preset chứa danh sách tên, prefix tủ, suffix riêng.</span><span class="en"><strong>Custom presets:</strong> Click ⚙ to add/edit/delete presets. Each preset contains names, cabinet prefixes, suffixes.</span>
+        <!-- Preset Manager Mockup -->
+        <div style="border:1px solid #e8ecff;border-radius:10px;overflow:hidden;margin:10px 0;font-family:Cambria,'Segoe UI',sans-serif;font-size:11px;max-width:380px;">
+          <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:7px 14px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;">Quản lý Preset <span style="cursor:default;opacity:0.7;">✕</span></div>
+          <div style="padding:10px 12px;background:#fff;">
+            <div style="display:flex;gap:4px;margin-bottom:10px;">
+              <select style="flex:1;padding:3px 6px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-family:inherit;"><option>Bếp</option></select>
+              <div style="padding:3px 8px;background:#667eea;color:#fff;border-radius:4px;font-size:10px;cursor:default;">+ Thêm</div>
+              <div style="padding:3px 8px;border:1px solid #e57373;border-radius:4px;font-size:10px;color:#e57373;cursor:default;">Xóa</div>
+            </div>
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Tên tấm</div>
+            <div style="border:1px solid #e8ecff;border-radius:5px;max-height:72px;overflow-y:auto;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid #f5f5f5;gap:4px;"><div style="width:14px;height:10px;border-radius:2px;background:#667eea;flex-shrink:0;"></div><span style="flex:1;font-size:10px;">HồngTrái</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+              <div style="display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid #f5f5f5;gap:4px;"><div style="width:14px;height:10px;border-radius:2px;background:#e53e3e;flex-shrink:0;"></div><span style="flex:1;font-size:10px;">HồngGiữa</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+              <div style="display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid #f5f5f5;gap:4px;"><div style="width:14px;height:10px;border-radius:2px;background:#38a169;flex-shrink:0;"></div><span style="flex:1;font-size:10px;">HồngPhải</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+              <div style="display:flex;align-items:center;padding:3px 6px;gap:4px;"><div style="width:14px;height:10px;border-radius:2px;background:#dd6b20;flex-shrink:0;"></div><span style="flex:1;font-size:10px;">VáchNgang</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+            </div>
+            <div style="display:flex;gap:4px;margin-bottom:10px;"><input type="text" value="Thêm tên..." readonly style="flex:1;padding:3px 6px;border:1px solid #ddd;border-radius:4px;font-size:10px;font-family:inherit;color:#999;"><div style="padding:3px 8px;background:#667eea;color:#fff;border-radius:4px;font-size:10px;cursor:default;">+</div></div>
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Cabinet</div>
+            <div style="border:1px solid #e8ecff;border-radius:5px;max-height:38px;overflow-y:auto;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid #f5f5f5;"><span style="flex:1;font-size:10px;">BếpDưới01</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+              <div style="display:flex;align-items:center;padding:3px 6px;"><span style="flex:1;font-size:10px;">BếpTrên01</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+            </div>
+            <div style="font-size:10px;color:#667eea;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Hậu tố</div>
+            <div style="border:1px solid #e8ecff;border-radius:5px;max-height:38px;overflow-y:auto;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid #f5f5f5;"><span style="flex:1;font-size:10px;">01</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+              <div style="display:flex;align-items:center;padding:3px 6px;"><span style="flex:1;font-size:10px;">Kẹp34</span><span style="color:#ccc;font-size:9px;">✕</span></div>
+            </div>
+            <div style="display:flex;gap:6px;justify-content:flex-end;border-top:1px solid #e8ecff;padding-top:8px;">
+              <div style="padding:4px 14px;border:1px solid #ddd;border-radius:4px;font-size:10px;color:#666;cursor:default;">Đóng</div>
+              <div style="padding:4px 14px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:4px;font-size:10px;font-weight:600;cursor:default;">Lưu</div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><span class="vi"><strong>Mã màu:</strong> 10 màu tùy chọn cho nút tên — giúp phân loại trực quan.</span><span class="en"><strong>Color coding:</strong> 10 optional colors for name buttons — visual categorization.</span></li>
+      <li><span class="vi"><strong>Tìm & Thay:</strong> Thay đổi text hàng loạt trong tên tấm.</span><span class="en"><strong>Find & Replace:</strong> Bulk text substitution in panel names.</span></li>
+      <li><span class="vi"><strong>Undo:</strong> <kbd>Ctrl+Z</kbd> hoặc nút Undo — lưu 50 bước gần nhất.</span><span class="en"><strong>Undo:</strong> <kbd>Ctrl+Z</kbd> or Undo button — keeps 50 recent steps.</span></li>
+      <li><span class="vi"><strong>Tự đồng bộ:</strong> Danh sách tấm tự cập nhật khi thay đổi selection trong SketchUp.</span><span class="en"><strong>Auto-sync:</strong> Parts list auto-updates when SketchUp selection changes.</span></li>
+    </ul>
+
+
+
+    <div class="az-warning">
+      <strong><span class="vi">Quan trọng — Quy tắc đặt tên cho Cabinet List:</span><span class="en">Important — Naming rules for Cabinet List:</span></strong>
+      <p><span class="vi">Tên tấm phải chứa <strong>tên Cabinet trong dấu ngoặc vuông</strong> để hiện trong báo cáo <strong>Report > Cabinet List</strong>. Định dạng:</span><span class="en">Panel name must contain <strong>cabinet name in square brackets</strong> to appear in <strong>Report > Cabinet List</strong>. Format:</span></p>
+      <div class="az-code-block"><code>[TênCabinet] TênTấm HậuTố</code></div>
+      <p><span class="vi"><strong>Ví dụ hợp lệ:</strong></span><span class="en"><strong>Valid examples:</strong></span></p>
+      <ul>
+        <li><code>[BếpDưới01] HồngTrái</code> — <span class="vi">tấm "HồngTrái" thuộc cabinet "BếpDưới01"</span><span class="en">panel "HồngTrái" belongs to cabinet "BếpDưới01"</span></li>
+        <li><code>[TủÁo] Cánh Cửa 01</code> — <span class="vi">tấm "Cánh Cửa 01" thuộc cabinet "TủÁo"</span><span class="en">panel "Cánh Cửa 01" belongs to cabinet "TủÁo"</span></li>
+      </ul>
+      <p><span class="vi"><strong>Tấm KHÔNG có <code>[TênCabinet]</code> sẽ bị bỏ qua</strong> trong Cabinet List (vẫn hiện trong các tab báo cáo khác). Nếu không thấy cabinet nào, Report sẽ hiện thông báo: <em>"Không tìm thấy cabinet. Đặt tên panel theo mẫu: [TênCabinet]-TênPanel"</em>.</span><span class="en"><strong>Panels WITHOUT <code>[CabinetName]</code> are excluded</strong> from Cabinet List (still shown in other report tabs). If no cabinets found, Report shows: <em>"No cabinets found. Name panels as: [CabinetName]-PanelName"</em>.</span></p>
+      <p><span class="vi">Để gắn tên cabinet nhanh: nhấn nút <strong>Cabinet</strong> trong Rename Panel (VD: "BếpDưới01") — plugin tự thêm <code>[BếpDưới01]</code> vào đầu tên tấm.</span><span class="en">To add cabinet name quickly: click a <strong>Cabinet</strong> button in Rename Panel (e.g., "BếpDưới01") — plugin auto-adds <code>[BếpDưới01]</code> prefix to panel name.</span></p>
+    </div>
+  </div>
+
+  <!-- 3.2 Add Label -->
+  <div class="az-card" id="add-label">
+    <h3>
+      <img src="icons/addlabel_32.png" class="az-icon" alt="Add Label">
+      <span class="vi">3.2 Add Label — Gán Nhãn</span><span class="en">3.2 Add Label</span>
+    </h3>
+    <p><span class="vi">Tự động gán nhãn nhận diện lên bề mặt mỗi tấm: mã ID hình thoi, mũi tên hướng vân, tên tấm 3D text. Tạo sub-group <strong>"AzLabel"</strong> bên trong mỗi panel.</span><span class="en">Auto-generate ID labels on panel surfaces: diamond ID code, grain direction arrow, 3D text name. Creates <strong>"AzLabel"</strong> sub-group inside each panel.</span></p>
+
+    <h4><span class="vi">Các bước thao tác</span><span class="en">Step-by-step</span></h4>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Chọn các tấm cần gán nhãn (hoặc <kbd>Ctrl+A</kbd>).</span><span class="en">Select panels to label (or <kbd>Ctrl+A</kbd>).</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi">Nhấn <img src="icons/addlabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Add Label</strong>.</span><span class="en">Click <img src="icons/addlabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Add Label</strong>.</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Nhãn tự động hiển thị trên bề mặt. Nội dung nhãn tùy chỉnh trong <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > Label</strong>.</span><span class="en">Labels auto-appear on surfaces. Customize content in <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > Label</strong>.</span></div></div>
+    </div>
+
+    <h4><span class="vi">Nhãn bao gồm</span><span class="en">Label includes</span></h4>
+    <ul>
+      <li><span class="vi"><strong>Mã ID hình thoi</strong> — số thứ tự tự động (VD: 01, 02...)</span><span class="en"><strong>Diamond ID code</strong> — auto-numbered (e.g., 01, 02...)</span></li>
+      <li><span class="vi"><strong>Mũi tên hướng vân</strong> — chỉ chiều dọc vân gỗ</span><span class="en"><strong>Grain direction arrow</strong> — indicates wood grain direction</span></li>
+      <li><span class="vi"><strong>Tên tấm</strong> — text 3D trên bề mặt</span><span class="en"><strong>Panel name</strong> — 3D text on surface</span></li>
+      <li><span class="vi"><strong>Thương hiệu</strong> (tùy chọn) — tên công ty/xưởng</span><span class="en"><strong>Brand</strong> (optional) — company/shop name</span></li>
+    </ul>
+
+    <div class="az-tip"><strong><span class="vi">Mẹo:</span><span class="en">Tip:</span></strong> <span class="vi">Gán nhãn <strong>trước khi nesting</strong> để dễ nhận diện tấm trên bố cục. Nhãn cũng được nhúng vào DXF khi xuất.</span><span class="en">Add labels <strong>before nesting</strong> for easy panel identification on layout. Labels are also embedded in exported DXF.</span></div>
+  </div>
+
+  <!-- 3.3 Clean Label -->
+  <div class="az-card" id="clean-label">
+    <h3>
+      <img src="icons/cleanlabel_32.png" class="az-icon" alt="Clean Label">
+      <span class="vi">3.3 Clean Label — Xóa Nhãn</span><span class="en">3.3 Clean Label</span>
+    </h3>
+    <p><span class="vi">Xóa nhãn hiển thị (sub-group "AzLabel") nhưng <strong>giữ nguyên</strong> toàn bộ dữ liệu plugin (tên, kích thước, vật liệu, chi phí, dán cạnh). Thao tác: chọn tấm → nhấn <img src="icons/cleanlabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Clean Label.</span><span class="en">Removes visual labels ("AzLabel" sub-group) but <strong>preserves</strong> all AZ dictionary data (name, dimensions, material, cost, banding). Select panels → click <img src="icons/cleanlabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Clean Label.</span></p>
+    <div class="az-note"><span class="vi">Dùng khi cần trình bày sạch cho khách hàng, hoặc trước khi gán nhãn mới với thiết lập khác.</span><span class="en">Use for clean client presentations, or before re-applying fresh labels with different settings.</span></div>
+  </div>
+
+  <!-- 3.4 Rotate Label -->
+  <div class="az-card" id="rotate-label">
+    <h3>
+      <img src="icons/rotatelabel_32.png" class="az-icon" alt="Rotate Label">
+      <span class="vi">3.4 Rotate Label — Xoay Nhãn</span><span class="en">3.4 Rotate Label</span>
+    </h3>
+    <p><span class="vi">Xoay hướng vân gỗ theo bước xoay (mặc định 90°). <strong>Phím tắt: <kbd>Tab</kbd></strong> — nhanh nhất khi cần xoay nhiều tấm liên tiếp.</span><span class="en">Rotate grain direction by step (default 90°). <strong>Shortcut: <kbd>Tab</kbd></strong> — fastest when rotating many panels in sequence.</span></p>
+    <p><span class="vi">Bước xoay có thể tùy chỉnh trong <strong>Settings > Label > Rotation step</strong> (1°–180°).</span><span class="en">Step angle customizable in <strong>Settings > Label > Rotation step</strong> (1°–180°).</span></p>
+    <div class="az-warning"><span class="vi">Xoay hướng vân <strong>ảnh hưởng trực tiếp</strong> đến kết quả nesting — vân sai hướng = cắt sai chiều gỗ.</span><span class="en">Grain rotation <strong>directly affects</strong> nesting results — wrong grain = cutting against wood direction.</span></div>
+  </div>
+
+  <!-- 3.5 Flip Label -->
+  <div class="az-card" id="flip-label">
+    <h3>
+      <img src="icons/fliplabel_32.png" class="az-icon" alt="Flip Label">
+      <span class="vi">3.5 Flip Label — Đảo Mặt Nhãn</span><span class="en">3.5 Flip Label</span>
+    </h3>
+    <p><span class="vi">Di chuyển nhãn sang mặt đối diện của tấm panel. Thao tác: chọn tấm → nhấn <img src="icons/fliplabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Flip Label.</span><span class="en">Move label to the opposite face of the panel. Select panel → click <img src="icons/fliplabel_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Flip Label.</span></p>
+    <div class="az-note"><span class="vi">Dùng khi nhãn ở mặt sai sau thao tác mirror/flip trong SketchUp, hoặc khi muốn nhãn hiển thị ở mặt trong thay vì mặt ngoài.</span><span class="en">Use when label is on wrong face after SketchUp mirror/flip, or when you want label on inner face instead of outer.</span></div>
+  </div>
+
+  <!-- 3.6 Switch Rotation -->
+  <div class="az-card" id="switch-rotation">
+    <h3>
+      <img src="icons/switchrotation_32.png" class="az-icon" alt="Switch Rotation">
+      <span class="vi">3.6 Switch Rotation — Đổi Chế Độ Xoay</span><span class="en">3.6 Switch Rotation</span>
+    </h3>
+    <p><span class="vi">Chuyển đổi giữa 2 chế độ xoay vân cho tấm đang chọn:</span><span class="en">Toggle between 2 grain rotation modes for selected panels:</span></p>
+    <table class="az-table">
+      <thead>
+        <tr><th><span class="vi">Chế độ</span><span class="en">Mode</span></th><th><span class="vi">Góc cho phép</span><span class="en">Allowed Angles</span></th><th><span class="vi">Dùng cho</span><span class="en">Use For</span></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><span class="vi">2 góc</span><span class="en">2-angle</span></strong></td>
+          <td>0° / 180°</td>
+          <td><span class="vi">Gỗ thật, ván có vân — khóa hướng vân</span><span class="en">Real wood, grain panels — grain locked</span></td>
+        </tr>
+        <tr>
+          <td><strong><span class="vi">4 góc</span><span class="en">4-angle</span></strong></td>
+          <td>0° / 90° / 180° / 270°</td>
+          <td><span class="vi">MDF, ván không vân — xoay tự do, tiết kiệm hơn</span><span class="en">MDF, non-grain panels — free rotation, more efficient</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="az-warning"><span class="vi">Chế độ 4 góc tiết kiệm vật liệu hơn nhưng <strong>chỉ phù hợp</strong> vật liệu không có vân (MDF trắng, ván trơn). Ván melamine vân gỗ, gỗ thật → dùng <strong>2 góc</strong>. MDF trắng, ván không vân → dùng <strong>4 góc</strong> để tiết kiệm hơn.</span><span class="en">4-angle is more efficient but <strong>only suitable</strong> for non-directional materials. Using on real wood causes grain mismatch!</span></div>
+  </div>
+
+  <!-- 3.7 Reset Grain -->
+  <div class="az-card" id="reset-grain">
+    <h3>
+      <img src="icons/resetgrain_32.png" class="az-icon" alt="Reset Grain">
+      <span class="vi">3.7 Reset Grain — Đặt Lại Vân</span><span class="en">3.7 Reset Grain</span>
+    </h3>
+    <p><span class="vi">Sửa hình ảnh vân gỗ bị méo hoặc xoay sai trên bề mặt tấm sau khi dùng Scale, Flip, hoặc Mirror. Plugin tự động chỉnh lại kích thước và vân gỗ về đúng trạng thái ban đầu.</span><span class="en">Fix distorted/rotated grain after scaling, flipping, or mirroring panels. Plugin absorbs scale into geometry and resets texture mapping to standard state.</span></p>
+
+    <h4><span class="vi">Khi nào cần dùng</span><span class="en">When to use</span></h4>
+    <ul>
+      <li><span class="vi">Sau khi <strong>Scale Tool</strong> làm méo tấm</span><span class="en">After <strong>Scale Tool</strong> distorts panels</span></li>
+      <li><span class="vi">Sau khi <strong>Flip Along</strong> / <strong>Mirror</strong> đảo ngược vân</span><span class="en">After <strong>Flip Along</strong> / <strong>Mirror</strong> reverses grain</span></li>
+      <li><span class="vi">Khi hướng vân trên nhãn không khớp với texture hiển thị</span><span class="en">When label grain arrow doesn't match displayed texture</span></li>
+    </ul>
+    <p><span class="vi"><strong>Thao tác:</strong> Chọn <strong>Group</strong> → nhấn <img src="icons/resetgrain_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Reset Grain. Cũng truy cập được qua <strong>chuột phải > Az Solution > Reset Grain</strong>.</span><span class="en"><strong>Usage:</strong> Select <strong>Group</strong> → click <img src="icons/resetgrain_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> Reset Grain. Also via <strong>right-click > Az Solution > Reset Grain</strong>.</span></p>
+    <div class="az-note"><span class="vi">Chỉ hoạt động khi chọn đối tượng <strong>Group</strong>.</span><span class="en">Only works when <strong>Group</strong> objects are selected.</span></div>
+  </div>
+
+  <!-- 3.8 AzExplode -->
+  <div class="az-card" id="az-explode">
+    <h3>
+      <img src="icons/az_explode_32.png" class="az-icon" alt="AzExplode">
+      <span class="vi">3.8 AzExplode — Nổ Tấm</span><span class="en">3.8 AzExplode</span>
+    </h3>
+    <p><span class="vi">"Nổ" nhóm lồng nhau (Group bên trong Group) thành các tấm phẳng riêng lẻ, nhưng <strong>giữ nguyên</strong> nhãn AzLabel, dấu dán cạnh, và dữ liệu plugin. Hoàn toàn khác với Explode mặc định của SketchUp (phá vỡ tất cả).</span><span class="en">Explode nested groups into individual flat panels while <strong>preserving</strong> AzLabel labels, edge banding marks, and AZ dictionary data. Completely different from SketchUp's default Explode (destroys everything).</span></p>
+    <p><span class="vi"><strong>Thao tác:</strong> Chọn nhóm lồng nhau → nhấn <img src="icons/az_explode_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> AzExplode.</span><span class="en"><strong>Usage:</strong> Select nested group → click <img src="icons/az_explode_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> AzExplode.</span></p>
+    <div class="az-tip"><strong><span class="vi">Mẹo:</span><span class="en">Tip:</span></strong> <span class="vi"><strong>Luôn</strong> dùng AzExplode thay vì Explode khi tấm đã có nhãn/dán cạnh. Explode mặc định sẽ xóa sạch dữ liệu.</span><span class="en"><strong>Always</strong> use AzExplode instead of Explode when panels have labels/banding. Default Explode will destroy all data.</span></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: EDGE BANDING ==================== -->
+<section id="edge-banding" class="az-section">
+  <h2 class="az-section-title"><span class="vi">4. Dán Cạnh (Edge Banding)</span><span class="en">4. Edge Banding</span></h2>
+
+  <div class="az-card">
+    <h3>
+      <img src="icons/banding_32.png" class="az-icon" alt="Edge Banding">
+      <span class="vi">4.1 Tổng Quan</span><span class="en">4.1 Overview</span>
+    </h3>
+    <p><span class="vi">Chế độ <strong>TOOL tương tác</strong> — chỉ định cạnh nào cần dán băng veneer trực tiếp trên mô hình 3D. Khi kích hoạt, hiển thị bảng điều khiển (HUD) với các nút bấm ngay trên cửa sổ SketchUp.</span><span class="en">Interactive <strong>TOOL mode</strong> — specify which edges need veneer tape directly on 3D model. When active, shows HUD control panel with buttons overlaid on viewport.</span></p>
+    <ul>
+      <li><span class="vi">Dữ liệu dán cạnh lưu trong dữ liệu plugin (AZ dictionary) → xuất cùng DXF → hiện trong nesting + G-code</span><span class="en">Banding data stored in AZ dictionary → exported with DXF → visible in nesting + G-code</span></li>
+      <li><span class="vi">Hỗ trợ nhiều loại băng dán (màu + độ dày khác nhau) cấu hình trong Settings</span><span class="en">Multiple banding types (different colors + thickness) configured in Settings</span></li>
+    </ul>
+    <!-- EDGE BANDING HUD MOCKUP -->
+    <div style="border:1px solid #e8ecff; border-radius:10px; overflow:hidden; margin:16px 0; font-family:Cambria,'Segoe UI',sans-serif; font-size:11px; background:#f0f2ff;">
+      <div style="background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:6px 14px; font-size:12px; font-weight:600;">Edge Banding &#8212; HUD Layout</div>
+      <div style="position:relative; height:260px; background:linear-gradient(180deg,#6b7b8d 0%,#8a9bae 40%,#7a8a9a 100%); overflow:hidden;">
+        <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.08;" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="260" x2="50%" y2="80" stroke="#fff" stroke-width="1"/><line x1="100%" y1="260" x2="50%" y2="80" stroke="#fff" stroke-width="1"/><line x1="10%" y1="260" x2="45%" y2="100" stroke="#fff" stroke-width="0.5"/><line x1="90%" y1="260" x2="55%" y2="100" stroke="#fff" stroke-width="0.5"/></svg>
+        <!-- Panel shape with banded edges -->
+        <svg style="position:absolute;top:50px;left:50%;transform:translateX(-50%);width:200px;height:150px;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="180" height="130" rx="2" fill="#c8b896" stroke="#a0916e" stroke-width="1" opacity="0.85"/>
+          <line x1="30" y1="12" x2="30" y2="138" stroke="#b5a584" stroke-width="0.5" opacity="0.5"/><line x1="70" y1="12" x2="70" y2="138" stroke="#b5a584" stroke-width="0.5" opacity="0.5"/><line x1="120" y1="12" x2="120" y2="138" stroke="#b5a584" stroke-width="0.5" opacity="0.5"/><line x1="160" y1="12" x2="160" y2="138" stroke="#b5a584" stroke-width="0.5" opacity="0.5"/>
+          <line x1="10" y1="10" x2="190" y2="10" stroke="#E53935" stroke-width="3.5"/><line x1="10" y1="10" x2="10" y2="140" stroke="#E53935" stroke-width="3.5"/>
+          <line x1="190" y1="10" x2="190" y2="140" stroke="#1E88E5" stroke-width="3.5"/>
+          <line x1="10" y1="140" x2="190" y2="140" stroke="#FFD600" stroke-width="3" stroke-dasharray="6,3"/>
+          <text x="100" y="6" text-anchor="middle" fill="#fff" font-size="9" font-family="Cambria" opacity="0.9">800mm</text>
+          <text x="196" y="78" text-anchor="start" fill="#fff" font-size="9" font-family="Cambria" opacity="0.9">400mm</text>
+        </svg>
+        <!-- LEFT HUD: Band types -->
+        <div style="position:absolute;top:8px;left:8px;width:152px;">
+          <div style="background:rgba(30,30,50,0.82);color:#fff;padding:4px 8px;border-radius:5px 5px 0 0;font-size:11px;font-weight:700;">Edge Banding</div>
+          <div style="background:rgba(30,30,50,0.72);padding:4px 6px;border-radius:0 0 5px 5px;">
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;background:rgba(229,57,53,0.15);border-radius:3px;margin-bottom:2px;"><div style="width:8px;height:8px;border-radius:50%;background:#E53935;flex-shrink:0;"></div><span style="color:#E53935;font-size:10px;font-weight:600;">1 - Đơn - 1mm</span></div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:3px;margin-bottom:2px;"><div style="width:8px;height:8px;border-radius:50%;background:#1E88E5;flex-shrink:0;"></div><span style="color:#90CAF9;font-size:10px;">2 - Đôi - 1mm</span></div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:3px;margin-bottom:4px;"><div style="width:8px;height:8px;border-radius:50%;background:#43A047;flex-shrink:0;"></div><span style="color:#A5D6A7;font-size:10px;">3 - ABS - 2mm</span></div>
+            <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:3px;">
+              <label style="display:flex;align-items:center;gap:4px;color:rgba(255,255,255,0.8);font-size:9px;margin-bottom:2px;cursor:default;"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid rgba(255,255,255,0.5);border-radius:2px;text-align:center;line-height:10px;font-size:8px;background:rgba(255,255,255,0.08);">&#10003;</span>Nhìn xuyên (~)</label>
+              <label style="display:flex;align-items:center;gap:4px;color:rgba(255,255,255,0.8);font-size:9px;cursor:default;"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid rgba(255,255,255,0.5);border-radius:2px;text-align:center;line-height:10px;font-size:8px;background:rgba(255,255,255,0.08);"></span>Hiển thị khi thoát (Tab)</label>
+            </div>
+          </div>
+        </div>
+        <!-- CENTER HUD: Action buttons -->
+        <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;">
+          <div style="width:34px;height:34px;background:rgba(30,30,50,0.78);border:1.5px solid rgba(255,255,255,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.85);font-size:15px;cursor:default;" title="Settings">&#9881;</div>
+          <div style="width:34px;height:34px;background:rgba(30,30,50,0.78);border:1.5px solid rgba(255,255,255,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.85);font-size:11px;font-weight:700;cursor:default;" title="Clear All">&#10005;</div>
+          <div style="width:34px;height:34px;background:rgba(102,126,234,0.7);border:1.5px solid rgba(102,126,234,0.9);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:default;" title="Band Exposed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#fff" stroke-width="1.5"/><line x1="3" y1="3" x2="21" y2="3" stroke="#E53935" stroke-width="3"/><line x1="3" y1="3" x2="3" y2="21" stroke="#E53935" stroke-width="3"/></svg></div>
+          <div style="width:34px;height:34px;background:rgba(102,126,234,0.7);border:1.5px solid rgba(102,126,234,0.9);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:default;" title="Band All"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#E53935" stroke-width="3"/></svg></div>
+        </div>
+        <!-- RIGHT HUD: Material filter -->
+        <div style="position:absolute;top:8px;right:8px;width:125px;">
+          <div style="background:rgba(30,30,50,0.82);color:#fff;padding:4px 8px;border-radius:5px 5px 0 0;font-size:10px;font-weight:700;">VẬT LIỆU</div>
+          <div style="background:rgba(30,30,50,0.72);padding:4px 6px;border-radius:0 0 5px 5px;">
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;background:rgba(102,126,234,0.18);border-radius:3px;margin-bottom:2px;"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid rgba(255,255,255,0.5);border-radius:2px;text-align:center;line-height:10px;font-size:8px;color:#fff;background:rgba(102,126,234,0.5);">&#10003;</span><span style="color:#90CAF9;font-size:10px;font-weight:600;">MDF 18mm</span></div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:3px;margin-bottom:2px;"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid rgba(255,255,255,0.5);border-radius:2px;text-align:center;line-height:10px;font-size:8px;color:#fff;background:rgba(102,126,234,0.5);">&#10003;</span><span style="color:rgba(255,255,255,0.7);font-size:10px;">Plywood 12mm</span></div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:3px;"><span style="display:inline-block;width:11px;height:11px;border:1.5px solid rgba(255,255,255,0.5);border-radius:2px;text-align:center;line-height:10px;font-size:8px;background:rgba(255,255,255,0.08);"></span><span style="color:rgba(255,255,255,0.5);font-size:10px;">[None]</span></div>
+          </div>
+        </div>
+        <!-- Legend -->
+        <div style="position:absolute;bottom:8px;left:8px;display:flex;gap:8px;background:rgba(0,0,0,0.45);padding:3px 8px;border-radius:4px;">
+          <span style="color:#E53935;font-size:9px;font-weight:600;">&#9644; Đơn</span><span style="color:#64B5F6;font-size:9px;font-weight:600;">&#9644; Đôi</span><span style="color:#FFD600;font-size:9px;">&#9644;&#9644; Hover</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="az-card">
+    <h3><span class="vi">4.2 Cách Sử Dụng Chi Tiết</span><span class="en">4.2 Detailed Usage</span></h3>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Nhấn <img src="icons/banding_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Edge Banding</strong> — tool kích hoạt, HUD xuất hiện với 3 cột (loại dán cạnh | nút thao tác | lọc vật liệu).</span><span class="en">Click <img src="icons/banding_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Edge Banding</strong> — tool activates, HUD appears with 3 columns (band types | action buttons | material filter).</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi"><strong>Chọn loại băng dán</strong> từ danh sách bên trái (VD: "Đơn - 1mm" màu đỏ, "Đôi - 1mm" màu xanh).</span><span class="en"><strong>Select banding type</strong> from left list (e.g., "Single - 1mm" red, "Double - 1mm" blue).</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi"><strong>Click vào tấm panel</strong> để chọn. Di chuột gần cạnh → cạnh tô sáng vàng. Click để <strong>bật/tắt</strong> dán cạnh.</span><span class="en"><strong>Click a panel</strong> to select. Hover over edge → edge highlights yellow (12px tolerance). Click to <strong>toggle</strong> banding on/off.</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi"><strong>Thao tác nhanh:</strong></span><span class="en"><strong>Quick actions:</strong></span>
+        <ul>
+          <li><img src="icons/azs_eb_band_exposed_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong><span class="vi">Dán cạnh hở</span><span class="en">Band Exposed</span></strong> — <span class="vi">tự động phát hiện cạnh nhìn thấy (bỏ qua cạnh bị che khuất bởi tấm khác)</span><span class="en">auto-detect visible edges via raytest (skip hidden edges)</span></li>
+          <li><img src="icons/azs_eb_band_all_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong><span class="vi">Dán tất cả cạnh</span><span class="en">Band All</span></strong> — <span class="vi">dán cả cạnh hở lẫn cạnh khuất</span><span class="en">band both visible and hidden edges</span></li>
+          <li><img src="icons/azs_eb_clear_all_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong><span class="vi">Xóa mọi dán cạnh</span><span class="en">Clear All</span></strong> — <span class="vi">gỡ bỏ toàn bộ dán cạnh trên tấm đang chọn</span><span class="en">remove all banding from selected panels</span></li>
+        </ul>
+      </div></div>
+      <div class="az-step"><div class="az-step-num">5</div><div class="az-step-content"><span class="vi"><strong>Lọc vật liệu</strong> (cột phải): Click vật liệu để chọn tất cả tấm cùng vật liệu, check/uncheck để giới hạn thao tác hàng loạt.</span><span class="en"><strong>Material filter</strong> (right column): Click material to select all panels of that material, check/uncheck to limit batch actions.</span></div></div>
+      <div class="az-step"><div class="az-step-num">6</div><div class="az-step-content"><span class="vi">Nhấn <kbd>Escape</kbd> để thoát tool. Cạnh đã dán vẫn lưu trong dữ liệu.</span><span class="en">Press <kbd>Escape</kbd> to exit tool. Banded edges remain saved in data.</span></div></div>
+    </div>
+
+    <h4><span class="vi">Phím tắt trong tool</span><span class="en">Keyboard shortcuts</span></h4>
+    <table class="az-table az-kbd-table">
+      <tbody>
+        <tr><td><kbd>~</kbd></td><td><span class="vi">Bật/tắt chế độ <strong>X-Ray</strong> (nhìn xuyên) — thấy cạnh khuất bên trong</span><span class="en">Toggle <strong>X-Ray</strong> mode — see hidden internal edges</span></td></tr>
+        <tr><td><kbd>Tab</kbd></td><td><span class="vi">Bật/tắt <strong>hiển thị cạnh khi thoát</strong> — giữ viền màu sau khi exit tool</span><span class="en">Toggle <strong>show bands on exit</strong> — keep colored edge marks after exiting</span></td></tr>
+        <tr><td><kbd>Escape</kbd></td><td><span class="vi">Thoát tool Edge Banding</span><span class="en">Exit Edge Banding tool</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="az-tip"><strong><span class="vi">Mẹo:</span><span class="en">Tip:</span></strong> <span class="vi">Dùng <strong>"Dán cạnh hở" (Band Exposed)</strong> để thiết lập nhanh — plugin tự phát hiện cạnh nhìn thấy bằng 7 tia raytest từ mỗi cạnh. Cạnh tiếp xúc hoàn toàn với tấm khác sẽ bị bỏ qua.</span><span class="en">Use <strong>"Band Exposed"</strong> for quick setup — plugin auto-detects visible edges using 7 raytests from each edge. Edges fully touching another panel are skipped.</span></div>
+  </div>
+
+  <div class="az-card">
+    <h3><span class="vi">4.3 Báo Cáo Dán Cạnh</span><span class="en">4.3 Edge Banding Report</span></h3>
+    <p><span class="vi">Chuột phải trong tool → <strong>"Báo cáo dán cạnh"</strong>. Hiện bảng tổng hợp: STT, vật liệu, loại dán cạnh, hệ số, mét dài — phân nhóm theo vật liệu panel + loại băng. Hỗ trợ chỉnh hệ số (coefficient) để tính giá mua vật tư.</span><span class="en">Right-click in tool → <strong>"Banding Report"</strong>. Shows summary table: #, material, band type, coefficient, linear meters — grouped by panel material + band type. Supports coefficient adjustment for material purchasing cost.</span></p>
+  </div>
+
+  <div class="az-card">
+    <h3><span class="vi">4.4 Cài Đặt Loại Băng Dán</span><span class="en">4.4 Configure Band Types</span></h3>
+    <p><span class="vi">Mở <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > Dán cạnh (Banding)</strong> để:</span><span class="en">Open <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > Banding</strong> to:</span></p>
+    <ul>
+      <li><span class="vi"><strong>Thêm/sửa/xóa</strong> loại băng dán (tên, độ dày, màu, giá/mét)</span><span class="en"><strong>Add/edit/delete</strong> banding types (name, thickness, color, price/meter)</span></li>
+      <li><span class="vi">Chọn từ <strong>12 màu preset</strong> (đỏ, hồng, tím, xanh dương, xanh lá, cam...)</span><span class="en">Choose from <strong>12 preset colors</strong> (red, pink, purple, blue, green, orange...)</span></li>
+      <li><span class="vi">Mặc định: "Đơn" (đỏ, 1mm) + "Đôi" (xanh, 1mm). Thay đổi tự đồng bộ mỗi 1.5 giây.</span><span class="en">Defaults: "Single" (red, 1mm) + "Double" (blue, 1mm). Changes auto-sync every 1.5 seconds.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: FITTINGS ==================== -->
+<section id="fittings" class="az-section">
+  <h2 class="az-section-title"><span class="vi">5. Liên Kết (Fittings)</span><span class="en">5. Fittings</span></h2>
+
+  <div class="az-card" id="fittings-link">
+    <h3>
+      <img src="icons/fittings_link_32.png" class="az-icon" alt="Fittings Link">
+      <span class="vi">5.1 Fittings Link — Liên Kết Nhanh</span><span class="en">5.1 Fittings Link</span>
+    </h3>
+    <p><span class="vi">Xem trước tổng quan liên kết giữa các panel + đánh dấu điểm gắn phụ kiện (bản lề, cam lock). Hiển thị 3D với mã màu: vàng = mặt hợp lệ, đỏ = mặt lỗi, xanh lá = cạnh dày.</span><span class="en">Preview panel relationships + mark fitting attachment points (hinges, cam locks). 3D display with color coding: yellow = valid face, red = error face, green = thickness edges.</span></p>
+
+    <!-- Fittings Link HUD Mockup -->
+    <div style="max-width:480px;height:200px;margin:12px auto;border:1px solid #e8ecff;border-radius:10px;overflow:hidden;font-family:Cambria,serif;background:#f0f2ff;display:flex;flex-direction:column;">
+      <!-- HUD Checkbox Bar -->
+      <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:8px 8px 0 0;">
+        <label style="display:flex;align-items:center;gap:3px;color:#fff;font-size:11px;cursor:pointer;"><input type="checkbox" checked disabled style="accent-color:#667eea;width:13px;height:13px;">B&#7873; m&#7863;t</label>
+        <label style="display:flex;align-items:center;gap:3px;color:#fff;font-size:11px;cursor:pointer;"><input type="checkbox" checked disabled style="accent-color:#667eea;width:13px;height:13px;">Tr&#7909;c</label>
+        <label style="display:flex;align-items:center;gap:3px;color:#fff;font-size:11px;cursor:pointer;"><input type="checkbox" checked disabled style="accent-color:#667eea;width:13px;height:13px;">Li&#234;n k&#7871;t</label>
+        <label style="display:flex;align-items:center;gap:3px;color:#fff;font-size:11px;cursor:pointer;"><input type="checkbox" disabled style="accent-color:#667eea;width:13px;height:13px;">Vi&#7873;n</label>
+        <span style="margin-left:auto;color:rgba(255,255,255,0.7);font-size:9px;">HUD Controls</span>
+      </div>
+      <!-- 3D Viewport Simulation -->
+      <div style="flex:1;position:relative;background:linear-gradient(180deg,#e8ecff 0%,#d0d8f8 100%);overflow:hidden;">
+        <!-- Grid lines -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15;" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="#667eea" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#g1)"/></svg>
+        <!-- Vertical panel (left) -->
+        <div style="position:absolute;left:120px;top:20px;width:60px;height:120px;background:rgba(102,126,234,0.25);border:2px solid #667eea;transform:perspective(400px) rotateY(-20deg) rotateX(5deg);display:flex;align-items:center;justify-content:center;">
+          <div style="width:50px;height:100px;background:rgba(255,210,60,0.45);border:1px dashed #e6a800;font-size:8px;color:#996600;display:flex;align-items:center;justify-content:center;">valid</div>
+        </div>
+        <!-- Horizontal panel (bottom, perpendicular) -->
+        <div style="position:absolute;left:150px;top:95px;width:140px;height:50px;background:rgba(102,126,234,0.2);border:2px solid #667eea;transform:perspective(400px) rotateX(40deg) rotateY(-10deg);">
+          <div style="position:absolute;left:0;top:0;width:30px;height:100%;background:rgba(255,210,60,0.45);border-right:1px dashed #e6a800;"></div>
+          <div style="position:absolute;right:8px;bottom:4px;font-size:7px;color:#667eea;">Panel B</div>
+        </div>
+        <!-- Contact indicator -->
+        <div style="position:absolute;left:138px;top:90px;font-size:8px;color:#e6a800;font-weight:bold;background:rgba(255,255,255,0.8);padding:1px 4px;border-radius:3px;border:1px solid #e6a800;">contact</div>
+        <!-- Axis arrows -->
+        <svg style="position:absolute;left:30px;bottom:10px;width:50px;height:50px;" xmlns="http://www.w3.org/2000/svg">
+          <line x1="5" y1="40" x2="45" y2="40" stroke="#e74c3c" stroke-width="1.5"/><polygon points="45,37 50,40 45,43" fill="#e74c3c"/>
+          <line x1="5" y1="40" x2="5" y2="5" stroke="#2ecc71" stroke-width="1.5"/><polygon points="2,5 5,0 8,5" fill="#2ecc71"/>
+          <line x1="5" y1="40" x2="25" y2="25" stroke="#3498db" stroke-width="1.5"/><polygon points="27,22 28,28 22,27" fill="#3498db"/>
+          <text x="46" y="38" font-size="7" fill="#e74c3c">X</text><text x="8" y="7" font-size="7" fill="#2ecc71">Z</text><text x="27" y="22" font-size="7" fill="#3498db">Y</text>
+        </svg>
+        <!-- Panel A label -->
+        <div style="position:absolute;left:105px;top:12px;font-size:7px;color:#667eea;">Panel A</div>
+        <!-- Legend -->
+        <div style="position:absolute;right:8px;top:8px;font-size:8px;color:#555;line-height:1.5;">
+          <span style="display:inline-block;width:8px;height:8px;background:rgba(255,210,60,0.6);border:1px solid #e6a800;vertical-align:middle;margin-right:2px;"></span>valid face<br>
+          <span style="display:inline-block;width:8px;height:8px;background:rgba(46,204,113,0.4);border:1px solid #2ecc71;vertical-align:middle;margin-right:2px;"></span>thickness
+        </div>
+      </div>
+    </div>
+
+    <h4><span class="vi">Các bước thao tác</span><span class="en">Step-by-step</span></h4>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Nhấn <img src="icons/fittings_link_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Fittings Link</strong> — tool kích hoạt với HUD checkbox (Bề mặt, Trục, Liên kết, Viền).</span><span class="en">Click <img src="icons/fittings_link_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Fittings Link</strong> — tool activates with HUD checkboxes (Surfaces, Axes, Links, Edges).</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi"><strong>Click vào Group</strong> để chọn (Ctrl+Click = multi-select). Panel hiện xem trước 3D với mặt tô màu.</span><span class="en"><strong>Click Group</strong> to select (Ctrl+Click = multi-select). Panel shows 3D preview with colored faces.</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Plugin tự phát hiện <strong>tiếp xúc</strong> giữa các tấm (tolerance 0.5mm) — hiển thị thông tin: trục, hướng, diện tích overlap.</span><span class="en">Plugin auto-detects <strong>contacts</strong> between panels (0.5mm tolerance) — shows info: axis, direction, overlap area.</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi">Chọn <strong>preset liên kết</strong> từ panel phải (VD: T=13mm cho bản lề, T=0mm cho cam lock).</span><span class="en">Select <strong>fitting preset</strong> from right panel (e.g., T=13mm for hinges, T=0mm for cam locks).</span></div></div>
+      <div class="az-step"><div class="az-step-num">5</div><div class="az-step-content"><span class="vi"><strong>Nhập vị trí</strong> qua ô nhập số (VCB — góc dưới phải SketchUp): "/2" = giữa tấm, hoặc số mm cụ thể từ cạnh.</span><span class="en"><strong>Enter position</strong> via VCB: "/2" = center, or specific mm from edge.</span></div></div>
+      <div class="az-step"><div class="az-step-num">6</div><div class="az-step-content"><span class="vi"><kbd>Tab</kbd> hoặc <strong>Double-click</strong> để xác nhận gắn liên kết. Tiếp tục gắn thêm hoặc <kbd>Escape</kbd> thoát.</span><span class="en"><kbd>Tab</kbd> or <strong>Double-click</strong> to confirm fitting. Continue adding or <kbd>Escape</kbd> to exit.</span></div></div>
+    </div>
+  </div>
+
+  <div class="az-card" id="fittings-special">
+    <h3>
+      <img src="icons/fittings_special_32.png" class="az-icon" alt="Fittings Special">
+      <span class="vi">5.2 Fittings Special — 4 Công Cụ</span><span class="en">5.2 Fittings Special — 4 Tools</span>
+    </h3>
+    <p><span class="vi">Nhấn <img src="icons/fittings_special_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> mở bảng 4 công cụ liên kết đặc biệt — chọn công cụ cần dùng:</span><span class="en">Click <img src="icons/fittings_special_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> to open 4-button HUD — select needed tool:</span></p>
+
+    <!-- Fittings Special 4-Button HUD Mockup -->
+    <div style="max-width:320px;margin:12px auto;padding:10px;background:#f0f2ff;border:1px solid #e8ecff;border-radius:10px;font-family:Cambria,serif;">
+      <div style="text-align:center;font-size:10px;color:#764ba2;margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;">HUD Tool Selector</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;box-shadow:0 2px 6px rgba(102,126,234,0.3);letter-spacing:0.3px;">Face&#8209;Face</div>
+        <div style="height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;box-shadow:0 2px 6px rgba(102,126,234,0.3);letter-spacing:0.3px;">Face&#8209;Thickness</div>
+        <div style="height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;box-shadow:0 2px 6px rgba(102,126,234,0.3);letter-spacing:0.3px;">VBit</div>
+        <div style="height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;box-shadow:0 2px 6px rgba(102,126,234,0.3);letter-spacing:0.3px;">Add Circle</div>
+      </div>
+    </div>
+
+    <table class="az-table">
+      <thead><tr><th><span class="vi">Công cụ</span><span class="en">Tool</span></th><th><span class="vi">Mô tả chi tiết</span><span class="en">Detailed Description</span></th><th><span class="vi">Thao tác</span><span class="en">Usage</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Face-to-Face</strong></td>
+          <td><span class="vi">Liên kết 2 tấm <strong>song song mặt với mặt</strong> (VD: bản lề cửa, cam lock). Nhiều mẫu preset hơn Fittings Link, cho phép sai số tiếp xúc 0–13mm.</span><span class="en">Face-to-face fittings (hinges, cam locks) — more preset options than Fittings Link. Tolerance 0–13mm.</span></td>
+          <td><span class="vi">Chọn tấm → chọn preset → nhập vị trí → Tab xác nhận</span><span class="en">Select panel → choose preset → enter position → Tab confirm</span></td>
+        </tr>
+        <tr>
+          <td><strong>Face-to-Thickness</strong></td>
+          <td><span class="vi">Liên kết <strong>mặt tấm A với cạnh dày tấm B</strong> — dùng cho mối nối chữ T (chốt dowel, rãnh). Tự phát hiện vùng tiếp xúc (tô vàng) và vùng ăn sâu (tô xanh).</span><span class="en">Face to thickness edge — for T-joints (dowels, grooves). Auto-detects yellow (contact) and blue (inset) zones.</span></td>
+          <td><span class="vi">Chọn tấm → vùng tiếp xúc tự hiện → chọn loại liên kết</span><span class="en">Select panel → contact zones auto-show → choose fitting type</span></td>
+        </tr>
+        <tr>
+          <td><strong>VBit</strong></td>
+          <td><span class="vi"><strong>Rãnh chữ V</strong> trang trí trên bề mặt tấm (dùng dao phay V-groove). Xem trước đường chạy dao với bán kính tùy chỉnh (mặc định 18mm).</span><span class="en">Decorative V-groove cuts on surface. Preview toolpath with customizable radius (default 18mm).</span></td>
+          <td><span class="vi">Chọn tấm → hover cạnh → nhập R (bán kính) → Tab xác nhận</span><span class="en">Select panel → hover edge → VCB enter R (radius) → Tab confirm</span></td>
+        </tr>
+        <tr>
+          <td><strong>Add Circle</strong></td>
+          <td><span class="vi">Thêm <strong>lỗ khoan hoặc hốc tròn</strong> trên bề mặt tấm. Đường kính mặc định 8mm (chuẩn chốt dowel phi 8), cách cạnh tấm 5mm. <kbd>Shift</kbd> = đảo mặt, <kbd>Ctrl</kbd> = đổi góc.</span><span class="en">Add drill holes or circular pockets. Default diameter 8mm, offset 5mm from edge. <kbd>Shift</kbd> = flip face, <kbd>Ctrl</kbd> = change corner.</span></td>
+          <td><span class="vi">Nhập ô số (VCB): <code>D;S</code> (đường kính;offset mm)</span><span class="en">Nhập ô số (VCB): <code>D;S</code> (diameter;offset mm)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="az-card" id="fittings-remove">
+    <h3>
+      <span class="vi">5.3 Xóa & Đảo Liên Kết</span><span class="en">5.3 Remove & Flip Fittings</span>
+    </h3>
+    <p><span class="vi"><img src="icons/azs_unlink_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>Xóa liên kết:</strong> Chọn 1 panel = xóa <strong>tất cả</strong> liên kết. Chọn 2+ panel = chỉ xóa liên kết <strong>giữa chúng</strong>.</span><span class="en"><img src="icons/azs_unlink_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>Remove fittings:</strong> Select 1 = remove <strong>all</strong>. Select 2+ = remove only <strong>between</strong> them.</span></p>
+    <p><span class="vi"><img src="icons/azs_flip_link_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>Đảo liên kết:</strong> Lật liên kết sang mặt đối diện (nhận biết hướng camera — lật theo hướng nhìn).</span><span class="en"><img src="icons/azs_flip_link_32.png" class="az-icon-sm" style="width:20px;height:20px;vertical-align:middle"> <strong>Flip fittings:</strong> Move fitting to opposite face (camera-aware — flips toward viewing direction).</span></p>
+    <div class="az-warning"><span class="vi">Fittings ảnh hưởng trực tiếp đến G-code (lệnh khoan CNC). <strong>Kiểm tra kỹ trong 3D</strong> trước khi xuất — lỗ khoan sai vị trí = hỏng vật liệu!</span><span class="en">Fittings directly affect G-code (CNC drilling ops). <strong>Verify carefully in 3D</strong> before exporting — wrong hole position = ruined material!</span></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: EXPORT & NESTING ==================== -->
+<section id="export-nesting" class="az-section">
+  <h2 class="az-section-title"><span class="vi">6. Xuất File & Nesting</span><span class="en">6. Export & Nesting</span></h2>
+
+  <div class="az-card" id="export-dxf">
+    <h3>
+      <img src="icons/export_32.png" class="az-icon" alt="Export">
+      <span class="vi">6.1 Export DXF — Xuất Bản Vẽ 2D</span><span class="en">6.1 Export DXF — 2D Drawing Export</span>
+    </h3>
+    <p><span class="vi">Chuyển panel 3D thành file DXF 2D, tự động phân nhóm theo <strong>vật liệu + độ dày</strong>.</span><span class="en">Convert 3D panels to 2D DXF files, auto-grouped by <strong>material + thickness</strong>.</span></p>
+
+    <h4><span class="vi">Kiểm tra trước khi xuất</span><span class="en">Pre-export Validation</span></h4>
+    <ul>
+      <li><span class="vi"><strong>Vật liệu:</strong> Panel không có vật liệu sẽ bị bỏ qua</span><span class="en"><strong>Materials:</strong> Panels without materials are skipped</span></li>
+      <li><span class="vi"><strong>Kích thước:</strong> Cảnh báo panel vượt quá tấm phôi</span><span class="en"><strong>Dimensions:</strong> Warning for oversized panels</span></li>
+      <li><span class="vi"><strong>Độ dày:</strong> Panel &lt; 1mm tự động bỏ qua</span><span class="en"><strong>Thickness:</strong> Panels &lt; 1mm auto-skipped</span></li>
+    </ul>
+
+    <h4><span class="vi">Các bước thao tác</span><span class="en">Step-by-step</span></h4>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Chọn panel (<kbd>Ctrl+A</kbd> = tất cả).</span><span class="en">Select panels (<kbd>Ctrl+A</kbd> = all).</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi">Nhấn <img src="icons/export_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Export DXF</strong>.</span><span class="en">Click <img src="icons/export_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Export DXF</strong>.</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Xem hộp thoại kiểm tra: sửa cảnh báo nếu cần.</span><span class="en">Review validation dialog: fix warnings if needed.</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi">Nhấn <strong>"Bắt đầu Xuất"</strong>. Mặc định lưu vào <code>Desktop\AzSolution_Output\</code>.</span><span class="en">Click <strong>"Start Export"</strong>. Default saves to <code>Desktop\AzSolution_Output\</code>.</span></div></div>
+      <div class="az-step"><div class="az-step-num">5</div><div class="az-step-content"><span class="vi">Xem kết quả: số thành công/lỗi, danh sách file. DXF tự phân nhóm thành thư mục theo vật liệu.</span><span class="en">View results: success/error count, file list. DXFs auto-grouped into folders by material.</span></div></div>
+    </div>
+
+    <h4><span class="vi">Cấu trúc thư mục xuất</span><span class="en">Output Folder Structure</span></h4>
+    <pre>AzSolution_Output/
+├── Plywood_T18.0mm/        (vật liệu + độ dày)
+│   ├── panel_front.dxf
+│   ├── panel_back.dxf
+│   └── panel_names.json    (metadata)
+├── MDF_T0.5mm/
+│   └── ...
+└── task.xml                (config nesting)</pre>
+
+    <div class="az-tip"><strong><span class="vi">Mẹo:</span><span class="en">Tip:</span></strong> <span class="vi">Chạy Edge Banding + Fittings <strong>TRƯỚC</strong> Export DXF — dữ liệu dán cạnh và lỗ khoan được nhúng vào DXF để nesting + G-code sử dụng.</span><span class="en">Run Edge Banding + Fittings <strong>BEFORE</strong> Export DXF — banding and drilling data embeds in DXF for nesting + G-code use.</span></div>
+  </div>
+
+  <div class="az-card" id="run-nesting">
+    <h3>
+      <img src="icons/nesting_32.png" class="az-icon" alt="Nesting">
+      <span class="vi">6.2 Run Nesting — Tối Ưu Xếp Hình</span><span class="en">6.2 Run Nesting — Layout Optimization</span>
+    </h3>
+    <p><span class="vi">Tối ưu xếp hình panel trên tấm phôi + tự động tạo G-code. Engine chạy <strong>nền</strong> (không chặn SketchUp), tự động tìm cách xếp tốt nhất để tiết kiệm vật liệu.</span><span class="en">Optimize panel layout on sheets + auto-generate G-code. Engine runs in <strong>background</strong> (non-blocking) with Genetic Algorithm optimization.</span></p>
+
+    <h4><span class="vi">3 Tab trong hộp thoại Nesting</span><span class="en">3 Nesting Dialog Tabs</span></h4>
+    <table class="az-table">
+      <thead><tr><th>Tab</th><th><span class="vi">Chức năng</span><span class="en">Function</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong><span class="vi">Bắt Đầu</span><span class="en">Start</span></strong></td><td><span class="vi">Chọn vật liệu, kích thước tấm phôi, đường kính dao, gap, chế độ xoay, chất lượng (Fast/Product/ProMAX)</span><span class="en">Material, sheet size, cutter diameter, gap, rotation mode, quality (Fast/Product/ProMAX)</span></td></tr>
+        <tr><td><strong><span class="vi">Chi Tiết</span><span class="en">Detail</span></strong></td><td><span class="vi">Log tiến trình thời gian thực: lần chạy, điểm tối ưu, % đã đặt, % phế liệu. Nút <strong>Stop</strong> dừng sớm khi kết quả đã đủ tốt.</span><span class="en">Real-time progress log: iteration, fitness score, placed %, waste %. <strong>Stop</strong> button for early termination.</span></td></tr>
+        <tr><td><strong><span class="vi">Bố Trí</span><span class="en">Layout</span></strong></td><td><span class="vi">Xem trước 2D bố cục: zoom, grid, hover xem info từng tấm, chuyển giữa các tấm phôi.</span><span class="en">2D layout preview: zoom, grid, hover for per-panel info, navigate between sheets.</span></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Nesting Dialog Mockup -->
+    <div style="max-width:420px;margin:20px auto;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;color:#333;">
+      <div style="border:1px solid #b0b8d9;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(102,126,234,0.18);background:#fff;max-height:350px;display:flex;flex-direction:column;">
+        <!-- Title bar -->
+        <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+          <span>Run Nesting - Chạy Nesting</span>
+          <span style="display:flex;gap:6px;">
+            <span style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.3);display:inline-block;"></span>
+            <span style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.3);display:inline-block;"></span>
+            <span style="width:12px;height:12px;border-radius:50%;background:#ff6b6b;display:inline-block;"></span>
+          </span>
+        </div>
+        <!-- Tabs -->
+        <div style="display:flex;border-bottom:2px solid #e8ecff;flex-shrink:0;">
+          <div style="flex:1;text-align:center;padding:8px 0;font-weight:700;color:#667eea;border-bottom:2px solid #667eea;margin-bottom:-2px;cursor:pointer;font-size:12.5px;">Bắt Đầu</div>
+          <div style="flex:1;text-align:center;padding:8px 0;color:#999;cursor:pointer;font-size:12.5px;">Chi Tiết</div>
+          <div style="flex:1;text-align:center;padding:8px 0;color:#999;cursor:pointer;font-size:12.5px;">Bố Trí</div>
+        </div>
+        <!-- Tab content: Bắt Đầu -->
+        <div style="padding:12px 16px;overflow-y:auto;flex:1;background:#f0f2ff;">
+          <!-- Material -->
+          <div style="margin-bottom:10px;">
+            <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">Vật liệu / Material</label>
+            <div style="width:100%;padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+              <span>Plywood T18mm</span><span style="color:#999;font-size:10px;">&#9660;</span>
+            </div>
+          </div>
+          <!-- Sheet size -->
+          <div style="display:flex;gap:10px;margin-bottom:10px;">
+            <div style="flex:1;">
+              <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">W (mm)</label>
+              <div style="padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;text-align:center;">1220</div>
+            </div>
+            <div style="flex:1;">
+              <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">L (mm)</label>
+              <div style="padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;text-align:center;">2440</div>
+            </div>
+          </div>
+          <!-- Cutter + Gap -->
+          <div style="display:flex;gap:10px;margin-bottom:10px;">
+            <div style="flex:1;">
+              <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">Dao cắt / Cutter (mm)</label>
+              <div style="padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;text-align:center;">6</div>
+            </div>
+            <div style="flex:1;">
+              <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">Khoảng an toàn / Gap (mm)</label>
+              <div style="padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;text-align:center;">5</div>
+            </div>
+          </div>
+          <!-- Rotation -->
+          <div style="margin-bottom:10px;">
+            <label style="display:block;font-size:11px;color:#666;margin-bottom:3px;font-weight:600;">Chế độ xoay / Rotation</label>
+            <div style="width:100%;padding:6px 10px;border:1px solid #e8ecff;border-radius:5px;background:#fff;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;">
+              <span>4 góc</span><span style="color:#999;font-size:10px;">&#9660;</span>
+            </div>
+          </div>
+          <!-- Quality -->
+          <div style="margin-bottom:14px;">
+            <label style="display:block;font-size:11px;color:#666;margin-bottom:5px;font-weight:600;">Chất lượng / Quality</label>
+            <div style="display:flex;gap:6px;">
+              <label style="flex:1;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#fff;cursor:pointer;font-size:12px;">
+                <span style="width:14px;height:14px;border-radius:50%;border:2px solid #ccc;display:inline-block;flex-shrink:0;"></span> Fast
+              </label>
+              <label style="flex:1;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #667eea;border-radius:5px;background:#eef0ff;cursor:pointer;font-size:12px;">
+                <span style="width:14px;height:14px;border-radius:50%;border:2px solid #667eea;display:inline-block;flex-shrink:0;position:relative;"><span style="position:absolute;top:2px;left:2px;width:6px;height:6px;border-radius:50%;background:#667eea;"></span></span> Product
+              </label>
+              <label style="flex:1;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#fff;cursor:pointer;font-size:12px;">
+                <span style="width:14px;height:14px;border-radius:50%;border:2px solid #ccc;display:inline-block;flex-shrink:0;"></span> ProMAX
+              </label>
+            </div>
+          </div>
+          <!-- Start button -->
+          <button style="width:100%;padding:10px 0;border:none;border-radius:6px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font-family:Cambria,'Segoe UI',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.5px;box-shadow:0 2px 8px rgba(102,126,234,0.3);">Bắt Đầu</button>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:11px;color:#999;margin-top:6px;font-style:italic;">
+        <span class="vi">Minh hoạ hộp thoại Nesting — tab "Bắt Đầu"</span>
+        <span class="en">Nesting dialog mockup — "Start" tab</span>
+      </p>
+    </div>
+    <!-- /Nesting Dialog Mockup -->
+
+    <h4><span class="vi">Thông số cấu hình</span><span class="en">Configuration Parameters</span></h4>
+    <table class="az-table">
+      <thead><tr><th><span class="vi">Thông số</span><span class="en">Param</span></th><th><span class="vi">Mặc định</span><span class="en">Default</span></th><th><span class="vi">Mô tả</span><span class="en">Description</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="vi">Kích thước tấm</span><span class="en">Sheet size</span></td><td>1220 × 2440 mm</td><td><span class="vi">Rộng × Dài tấm phôi nguyên liệu</span><span class="en">Width × Length of raw material sheet</span></td></tr>
+        <tr><td><span class="vi">Dao cắt</span><span class="en">Cutter</span></td><td>4–8 mm</td><td><span class="vi">Đường kính dao CNC — ảnh hưởng khoảng cách giữa tấm</span><span class="en">CNC cutter diameter — affects gap between panels</span></td></tr>
+        <tr><td><span class="vi">Khoảng an toàn</span><span class="en">Safety gap</span></td><td>5 mm</td><td><span class="vi">Khoảng cách thêm giữa panel (0–50mm)</span><span class="en">Extra spacing between panels (0–50mm)</span></td></tr>
+        <tr><td><span class="vi">Viền tấm</span><span class="en">Sheet margin</span></td><td>5 mm</td><td><span class="vi">Khoảng cách từ cạnh tấm phôi (0–50mm)</span><span class="en">Distance from sheet edge (0–50mm)</span></td></tr>
+        <tr><td><span class="vi">Chế độ xoay</span><span class="en">Rotation</span></td><td><span class="vi">4 góc</span><span class="en">4-angle</span></td><td><span class="vi">0 (không xoay) / 2 (gỗ thật) / 4 (MDF tự do)</span><span class="en">0 (no rotation) / 2 (real wood) / 4 (MDF free)</span></td></tr>
+        <tr><td><span class="vi">Chất lượng</span><span class="en">Quality</span></td><td>Fast</td><td><span class="vi"><strong>Fast</strong> (&lt;1 phút) → <strong>Product</strong> (cân bằng) → <strong>ProMAX</strong> (tối ưu nhất, 30–60 phút)</span><span class="en"><strong>Fast</strong> (&lt;1 min) → <strong>Product</strong> (balanced) → <strong>ProMAX</strong> (best, 30–60 min)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h4><span class="vi">Các bước thao tác</span><span class="en">Step-by-step</span></h4>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Nhấn <img src="icons/nesting_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Run Nesting</strong>. Chọn vật liệu cần nesting trong tab Start.</span><span class="en">Click <img src="icons/nesting_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Run Nesting</strong>. Select material in Start tab.</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi">Thiết lập thông số: kích thước tấm, dao, gap, xoay, chất lượng.</span><span class="en">Set parameters: sheet size, cutter, gap, rotation, quality.</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Nhấn <strong>Bắt Đầu</strong>. Engine chạy nền — SketchUp vẫn dùng bình thường.</span><span class="en">Click <strong>Start</strong>. Engine runs in background — SketchUp remains usable.</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi">Theo dõi trong tab <strong>Chi Tiết</strong>: iteration, fitness, waste %. Nhấn <strong>Stop</strong> nếu kết quả đủ tốt.</span><span class="en">Monitor in <strong>Detail</strong> tab: iteration, fitness, waste %. Click <strong>Stop</strong> if result is good enough.</span></div></div>
+      <div class="az-step"><div class="az-step-num">5</div><div class="az-step-content"><span class="vi">Xem kết quả trong tab <strong>Bố Trí</strong>: bố cục 2D, hover từng tấm xem thông tin. G-code tự động tạo.</span><span class="en">Review in <strong>Layout</strong> tab: 2D layout, hover panels for info. G-code auto-generated.</span></div></div>
+    </div>
+
+    <div class="az-note"><strong><span class="vi">Multipass Nesting:</span><span class="en">Multipass Nesting:</span></strong> <span class="vi">Engine hỗ trợ 4-pass xếp hình cho vật liệu có vân — ưu tiên tấm lớn xoay 2 góc trước, tấm nhỏ xoay 4 góc sau, tận dụng tối đa vật liệu.</span><span class="en">Engine supports 4-pass nesting for grained materials — prioritizes large panels with 2-angle rotation first, small fillers with 4-angle after, maximizing material usage.</span></div>
+  </div>
+
+  <div class="az-card" id="gcode-output">
+    <h3><span class="vi">6.3 G-code Output</span><span class="en">6.3 G-code Output</span></h3>
+    <p><span class="vi">G-code tạo <strong>tự động</strong> sau nesting — bao gồm:</span><span class="en">G-code generated <strong>automatically</strong> after nesting — includes:</span></p>
+    <ul>
+      <li><span class="vi"><strong>Đường cắt</strong> — contour profile cho từng tấm trên tấm phôi</span><span class="en"><strong>Cut paths</strong> — contour profiles for each panel on sheet</span></li>
+      <li><span class="vi"><strong>Lệnh khoan</strong> — từ dữ liệu Fittings (dowel, cam lock, lỗ tròn)</span><span class="en"><strong>Drilling ops</strong> — from Fittings data (dowels, cam locks, circle holes)</span></li>
+      <li><span class="vi"><strong>Nhãn CNC</strong> — template tùy chỉnh trong Settings > TEM</span><span class="en"><strong>CNC labels</strong> — customizable template in Settings > TEM</span></li>
+    </ul>
+    <p><span class="vi"><strong>Định dạng:</strong> .nc / .tap. Tùy chỉnh bộ xử lý mã lệnh (post-processor) phù hợp với máy CNC, đoạn mã đầu/cuối file (header/footer), thông số dao cắt trong <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > G-code/TEM</strong>.</span><span class="en"><strong>Format:</strong> .nc / .tap. Customize post-processor, header/footer, tools in <img src="icons/settings_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>Settings > G-code/TEM</strong>.</span></p>
+    <div class="az-warning"><span class="vi">Đảm bảo cài đặt G-code phù hợp với máy CNC <strong>trước khi</strong> chạy nesting. <strong>Luôn chạy thử</strong> trên phế liệu trước khi cắt vật liệu thật!</span><span class="en">Ensure G-code settings match your CNC <strong>before</strong> running nesting. <strong>Always test</strong> on scrap material before cutting real stock!</span></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 7: REPORT & SETTINGS ==================== -->
+<section id="report-settings" class="az-section">
+  <h2 class="az-section-title"><span class="vi">7. Báo Cáo & Cài Đặt</span><span class="en">7. Report & Settings</span></h2>
+
+  <div class="az-card" id="report">
+    <h3>
+      <img src="icons/azs_stats_32.png" class="az-icon" alt="Report">
+      <span class="vi">7.1 Báo Cáo (Report)</span><span class="en">7.1 Report</span>
+    </h3>
+    <p><span class="vi">Tổng quan dự án với <strong>4 tab</strong>:</span><span class="en">Project overview with <strong>4 tabs</strong>:</span></p>
+    <table class="az-table">
+      <thead><tr><th>Tab</th><th><span class="vi">Nội dung</span><span class="en">Content</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong><span class="vi">Chi Phí</span><span class="en">Cost</span></strong></td><td><span class="vi">Tổng chi phí theo chi tiết và vật liệu. BOM (Bill of Materials) đầy đủ.</span><span class="en">Total cost by part and material. Full BOM (Bill of Materials).</span></td></tr>
+        <tr><td><strong><span class="vi">Dán Cạnh</span><span class="en">Banding</span></strong></td><td><span class="vi">Mét dài theo vật liệu/màu/độ dày — hữu ích cho mua vật tư.</span><span class="en">Linear meters by material/color/thickness — useful for purchasing.</span></td></tr>
+        <tr><td><strong><span class="vi">Tủ</span><span class="en">Cabinets</span></strong></td><td><span class="vi">Danh sách tủ với chi tiết từng tấm con, phụ kiện, kích thước.</span><span class="en">Cabinet breakdown with sub-parts, fittings, dimensions.</span></td></tr>
+        <tr><td><strong><span class="vi">Sử Dụng Tấm</span><span class="en">Sheets</span></strong></td><td><span class="vi">Số tấm phôi, % phế liệu, điểm tối ưu (fitness), thời gian xử lý.</span><span class="en">Sheets used, waste %, optimization score (fitness), processing time.</span></td></tr>
+      </tbody>
+    </table>
+    <p><span class="vi"><strong>Xuất báo cáo:</strong> Xuất Excel (.xlsx) với BOM, danh sách tấm, tổng hợp vật liệu, chi phí. File tự đặt tên: <code>AzReport_[Tên mô hình]_[Ngày giờ].xlsx</code></span><span class="en"><strong>Export report:</strong> Export Excel (.xlsx) with BOM, parts list, material summary, costs. Auto-named: <code>AzReport_[ModelName]_[DateTime].xlsx</code></span></p>
+
+    <!-- MOCKUP: Report Dialog -->
+    <div style="max-width:520px;margin:16px auto;border:1px solid #e8ecff;border-radius:10px;overflow:hidden;background:#fff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;box-shadow:0 2px 12px rgba(102,126,234,0.10);">
+      <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:8px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;">
+        <span>Report &#8212; Az Solution</span>
+        <span style="cursor:pointer;font-size:16px;opacity:0.8;">&#10005;</span>
+      </div>
+      <div style="display:flex;border-bottom:2px solid #e8ecff;background:#f0f2ff;">
+        <div style="padding:8px 18px;font-weight:700;color:#667eea;border-bottom:2px solid #667eea;margin-bottom:-2px;">Chi Ph&#237;</div>
+        <div style="padding:8px 18px;color:#888;">D&#225;n C&#7841;nh</div>
+        <div style="padding:8px 18px;color:#888;">T&#7911;</div>
+        <div style="padding:8px 18px;color:#888;">S&#7917; D&#7909;ng T&#7845;m</div>
+      </div>
+      <div style="padding:12px;max-height:280px;overflow-y:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;">
+              <th style="padding:6px 8px;text-align:center;border:1px solid #e8ecff;">STT</th>
+              <th style="padding:6px 8px;text-align:left;border:1px solid #e8ecff;">T&#234;n t&#7845;m</th>
+              <th style="padding:6px 8px;text-align:left;border:1px solid #e8ecff;">V&#7853;t li&#7879;u</th>
+              <th style="padding:6px 8px;text-align:center;border:1px solid #e8ecff;">K&#237;ch th&#432;&#7899;c</th>
+              <th style="padding:6px 8px;text-align:center;border:1px solid #e8ecff;">SL</th>
+              <th style="padding:6px 8px;text-align:right;border:1px solid #e8ecff;">&#272;&#417;n gi&#225;</th>
+              <th style="padding:6px 8px;text-align:right;border:1px solid #e8ecff;">Th&#224;nh ti&#7873;n</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#f0f2ff;">
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">1</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">MDF Tr&#7855;ng 18mm</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">MDF</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">1220&#215;2440</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">4</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">450,000</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">1,800,000</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">2</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">G&#7895; S&#7891;i 25mm</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">Plywood</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">1220&#215;2440</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">2</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">680,000</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">1,360,000</td>
+            </tr>
+            <tr style="background:#f0f2ff;">
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">3</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">MFC V&#226;n G&#7895; 18mm</td>
+              <td style="padding:5px 8px;border:1px solid #e8ecff;">MFC</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">1220&#215;2440</td>
+              <td style="padding:5px 8px;text-align:center;border:1px solid #e8ecff;">3</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">520,000</td>
+              <td style="padding:5px 8px;text-align:right;border:1px solid #e8ecff;">1,560,000</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(118,75,162,0.12));font-weight:700;">
+              <td colspan="6" style="padding:6px 8px;text-align:right;border:1px solid #e8ecff;">T&#7893;ng c&#7897;ng:</td>
+              <td style="padding:6px 8px;text-align:right;border:1px solid #e8ecff;color:#667eea;">4,720,000 &#273;</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div style="text-align:right;margin-top:10px;">
+          <button style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;padding:7px 22px;border-radius:6px;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;font-weight:600;cursor:pointer;">Xu&#7845;t Excel</button>
+        </div>
+      </div>
+    </div>
+    <!-- END MOCKUP: Report Dialog -->
+
+    <p style="margin:12px 0;font-size:13px;color:#555;"><span class="vi">Ví dụ tab <strong>Cabinet List</strong> — hiển thị chi tiết từng tủ: danh sách tấm, dán cạnh, phụ kiện, hình 3D có/không cửa:</span><span class="en">Example <strong>Cabinet List</strong> tab — shows each cabinet detail: panel list, banding, hardware, 3D view with/without doors:</span></p>
+    <img src="images/report-cabinet-list.jpg" alt="Report - Cabinet List" style="width:100%;border-radius:8px;border:1px solid #e8ecff;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+
+    <div class="az-tip"><strong><span class="vi">Mẹo:</span><span class="en">Tip:</span></strong> <span class="vi">Chạy Report <strong>sau nesting</strong> để thấy phế liệu thực tế. Tab "Sử Dụng Tấm" chỉ có dữ liệu sau khi nesting hoàn tất.</span><span class="en">Run Report <strong>after nesting</strong> to see actual waste figures. "Sheets" tab only has data after nesting completes.</span></div>
+  </div>
+
+  <div class="az-card" id="settings">
+    <h3>
+      <img src="icons/settings_32.png" class="az-icon" alt="Settings">
+      <span class="vi">7.2 Cài Đặt (Settings)</span><span class="en">7.2 Settings</span>
+    </h3>
+    <p><span class="vi">Giao diện nhiều tab — cấu hình toàn bộ plugin:</span><span class="en">Multi-tab interface — configure entire plugin:</span></p>
+    <table class="az-table">
+      <thead><tr><th>Tab</th><th><span class="vi">Nội dung chính</span><span class="en">Key Settings</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong><span class="vi">Chung</span><span class="en">General</span></strong></td>
+          <td>
+            <span class="vi">Kích thước tấm phôi (W × L), đường kính dao cắt, khoảng an toàn, viền tấm, chế độ xoay, chất lượng nesting, thư mục xuất, số luồng chạy song song (2–8, chọn bằng số nhân CPU của máy), góc nesting (trái-dưới / phải-trên). Plugin tự kiểm tra và cài đặt các thành phần cần thiết (.NET 8, Python 3) khi chạy lần đầu.</span>
+            <span class="en">Sheet size (W × L), cutter diameter, safety gap, sheet margin, rotation mode, nesting quality, output dir, parallel processes (2–8), nesting corner (bottom-left / top-right). Check dependencies (.NET 8, Python 3).</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong><span class="vi">Nhãn</span><span class="en">Label</span></strong></td>
+          <td>
+            <span class="vi">Tên thương hiệu, hiện/ẩn: ID / tên / hướng vân / brand. Chế độ tự phát hiện hướng vân (cạnh dài nhất). Bước xoay (1–180°). Pattern vân dọc trục Y (tùy chỉnh). Pattern xoay tự do.</span>
+            <span class="en">Brand name, show/hide: ID / name / grain / brand. Auto-detect grain direction (longest edge). Rotation step (1–180°). Vertical grain Y-axis patterns (custom). Free rotation patterns.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong><span class="vi">Dán Cạnh</span><span class="en">Banding</span></strong></td>
+          <td>
+            <span class="vi">Quản lý loại băng dán: thêm/sửa/xóa. Mỗi loại: tên, độ dày, màu (12 preset), giá/mét. Hỗ trợ nhóm vật liệu + drag-and-drop sắp xếp.</span>
+            <span class="en">Manage banding types: add/edit/delete. Each type: name, thickness, color (12 presets), price/meter. Material groups + drag-and-drop ordering.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>G-code/TEM</strong></td>
+          <td>
+            <span class="vi">Bộ xử lý mã lệnh (post-processor) phù hợp với máy CNC của bạn, thông số dao cắt/khoan, đoạn mã đầu/cuối file G-code, định dạng (.nc/.tap). <strong>TEM:</strong> trình thiết kế nhãn CNC trực quan — kéo thả vị trí, chọn font, màu, kích thước cho nhãn in trên tấm phôi.</span>
+            <span class="en">CNC post-processor, cutter/drill tools, G-code header/footer, format (.nc/.tap). <strong>TEM:</strong> visual CNC label designer — drag-drop position, font, color, size for labels printed on sheets.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Fittings</strong></td>
+          <td>
+            <span class="vi">Thư viện phụ kiện: cây phân cấp (nhóm > loại > mẫu). Bảng toolings chỉnh sửa được. Panel thuộc tính: loại, số lượng, vị trí, hướng, layer tự gán.</span>
+            <span class="en">Fittings library: hierarchical tree (group > type > template). Editable toolings table. Properties panel: type, quantity, position, direction, auto-assigned layer.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>HUD</strong></td>
+          <td>
+            <span class="vi">Điều chỉnh tỷ lệ HUD cho từng tool: Fittings Link (50–300%), Edge Banding (50–300%), Cabinet Design (50–300%). Font, line height, margin.</span>
+            <span class="en">Adjust HUD scale per tool: Fittings Link (50–300%), Edge Banding (50–300%), Cabinet Design (50–300%). Font, line height, margin.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- MOCKUP: Settings Dialog -->
+    <div style="max-width:480px;margin:16px auto;border:1px solid #e8ecff;border-radius:10px;overflow:hidden;background:#fff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;box-shadow:0 2px 12px rgba(102,126,234,0.10);">
+      <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:8px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;">
+        <span>Settings &#8212; Az Solution</span>
+        <span style="cursor:pointer;font-size:16px;opacity:0.8;">&#10005;</span>
+      </div>
+      <div style="display:flex;border-bottom:2px solid #e8ecff;background:#f0f2ff;flex-wrap:wrap;">
+        <div style="padding:7px 14px;font-weight:700;color:#667eea;border-bottom:2px solid #667eea;margin-bottom:-2px;">Chung</div>
+        <div style="padding:7px 14px;color:#888;">Nh&#227;n</div>
+        <div style="padding:7px 14px;color:#888;">D&#225;n C&#7841;nh</div>
+        <div style="padding:7px 14px;color:#888;">G-code/TEM</div>
+        <div style="padding:7px 14px;color:#888;">Fittings</div>
+        <div style="padding:7px 14px;color:#888;">HUD</div>
+      </div>
+      <div style="padding:14px 16px;max-height:280px;overflow-y:auto;">
+        <!-- Sheet size -->
+        <div style="margin-bottom:10px;">
+          <label style="font-weight:600;color:#555;display:block;margin-bottom:4px;">K&#237;ch th&#432;&#7899;c t&#7845;m ph&#244;i (mm)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="color:#888;font-size:12px;">W</span>
+            <input type="text" value="1220" readonly style="width:70px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;text-align:center;">
+            <span style="color:#888;font-size:14px;">&#215;</span>
+            <span style="color:#888;font-size:12px;">L</span>
+            <input type="text" value="2440" readonly style="width:70px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;text-align:center;">
+          </div>
+        </div>
+        <!-- Cutter -->
+        <div style="margin-bottom:10px;display:flex;gap:20px;">
+          <div>
+            <label style="font-weight:600;color:#555;display:block;margin-bottom:4px;">&#272;&#432;&#7901;ng k&#237;nh dao (mm)</label>
+            <input type="text" value="6" readonly style="width:60px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;text-align:center;">
+          </div>
+          <div>
+            <label style="font-weight:600;color:#555;display:block;margin-bottom:4px;">Kho&#7843;ng c&#225;ch an to&#224;n (mm)</label>
+            <input type="text" value="5" readonly style="width:60px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;text-align:center;">
+          </div>
+        </div>
+        <!-- Quality -->
+        <div style="margin-bottom:10px;">
+          <label style="font-weight:600;color:#555;display:block;margin-bottom:4px;">Ch&#7845;t l&#432;&#7907;ng Nesting</label>
+          <select disabled style="width:160px;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:13px;color:#333;">
+            <option selected>Fast</option>
+            <option>Product</option>
+            <option>ProMAX</option>
+          </select>
+        </div>
+        <!-- Output dir -->
+        <div style="margin-bottom:6px;">
+          <label style="font-weight:600;color:#555;display:block;margin-bottom:4px;">Th&#432; m&#7909;c xu&#7845;t</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" value="C:\Users\ASUS\Desktop\Output" readonly style="flex:1;padding:5px 8px;border:1px solid #e8ecff;border-radius:5px;background:#f0f2ff;font-family:Cambria,'Segoe UI',sans-serif;font-size:12px;color:#555;">
+            <button style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;padding:5px 12px;border-radius:5px;font-family:Cambria,'Segoe UI',sans-serif;font-size:12px;cursor:pointer;">...</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END MOCKUP: Settings Dialog -->
+
+    <div class="az-warning"><span class="vi">Thiết lập Settings <strong>TRƯỚC KHI</strong> bắt đầu dự án mới — đặc biệt kích thước tấm phôi, dao cắt, và cài đặt G-code phải khớp với máy CNC.</span><span class="en">Set up Settings <strong>BEFORE</strong> starting a new project — especially sheet size, cutter, and G-code settings must match your CNC machine.</span></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 8: LICENSE ==================== -->
+<section id="license" class="az-section">
+  <h2 class="az-section-title"><span class="vi">8. Quản Lý License</span><span class="en">8. License Management</span></h2>
+
+  <div class="az-card" id="license-tiers">
+    <h3>
+      <img src="icons/license_32.png" class="az-icon" alt="License">
+      <span class="vi">8.1 Các Gói License</span><span class="en">8.1 License Tiers</span>
+    </h3>
+    <div class="az-table-responsive">
+      <table class="az-table az-table-comparison">
+        <thead>
+          <tr>
+            <th><span class="vi">Tính năng</span><span class="en">Feature</span></th>
+            <th>Trial</th><th>Basic</th><th>Pro</th><th>Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="vi">Thời hạn</span><span class="en">Duration</span></td><td><span class="vi">7 ngày</span><span class="en">7 days</span></td><td><span class="vi">1 tháng</span><span class="en">1 month</span></td><td><span class="vi">6 tháng</span><span class="en">6 months</span></td><td><span class="vi">12 tháng</span><span class="en">12 months</span></td></tr>
+          <tr><td>Rename Panel</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>Edge Banding</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>Export DXF</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>Fittings</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>Nesting</td><td><span class="vi">Giới hạn</span><span class="en">Limited</span></td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>G-code</td><td class="az-cross">&#10007;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td>ProMAX</td><td class="az-cross">&#10007;</td><td class="az-cross">&#10007;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+          <tr><td><span class="vi">Hỗ trợ ưu tiên</span><span class="en">Priority support</span></td><td class="az-cross">&#10007;</td><td class="az-cross">&#10007;</td><td class="az-check">&#10003;</td><td class="az-check">&#10003;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="az-card">
+    <h3><span class="vi">8.2 Kích Hoạt & Đăng Nhập</span><span class="en">8.2 Activation & Login</span></h3>
+    <div class="az-steps">
+      <div class="az-step"><div class="az-step-num">1</div><div class="az-step-content"><span class="vi">Mở <img src="icons/license_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>License Manager</strong> từ toolbar.</span><span class="en">Open <img src="icons/license_32.png" class="az-icon-sm" style="width:18px;height:18px;vertical-align:middle"> <strong>License Manager</strong> from toolbar.</span></div></div>
+      <div class="az-step"><div class="az-step-num">2</div><div class="az-step-content"><span class="vi"><strong>Đăng ký</strong> (người dùng mới) hoặc <strong>Đăng nhập</strong> (đã có tài khoản).</span><span class="en"><strong>Register</strong> (new user) or <strong>Login</strong> (existing account).</span></div></div>
+      <div class="az-step"><div class="az-step-num">3</div><div class="az-step-content"><span class="vi">Chọn gói license và kích hoạt.</span><span class="en">Select tier and activate.</span></div></div>
+      <div class="az-step"><div class="az-step-num">4</div><div class="az-step-content"><span class="vi">Tích <strong>"Ghi nhớ"</strong> để tự đăng nhập lần sau.</span><span class="en">Check <strong>"Remember me"</strong> for auto-login.</span></div></div>
+    </div>
+  </div>
+
+  <div class="az-card" id="license-troubleshoot">
+    <h3><span class="vi">8.3 Xử Lý Sự Cố</span><span class="en">8.3 Troubleshooting</span></h3>
+    <table class="az-table">
+      <thead><tr><th><span class="vi">Lỗi</span><span class="en">Error</span></th><th><span class="vi">Cách khắc phục</span><span class="en">Solution</span></th></tr></thead>
+      <tbody>
+        <tr><td>License expired</td><td><span class="vi">Gia hạn qua License Manager > Payment</span><span class="en">Renew via License Manager > Payment</span></td></tr>
+        <tr><td>Max sessions reached</td><td><span class="vi">Đăng xuất trên máy khác trước (tối đa 1 máy cùng lúc)</span><span class="en">Log out from other machines first (max 1 concurrent)</span></td></tr>
+        <tr><td>Connection error</td><td><span class="vi">Kiểm tra Internet, firewall (cho phép kết nối ra ngoài), VPN</span><span class="en">Check Internet, firewall (allow outbound), VPN</span></td></tr>
+        <tr><td>Integrity check failed</td><td><span class="vi">Không sửa/đổi tên file plugin. Cài lại từ bản gốc.</span><span class="en">Don't edit/rename plugin files. Reinstall from original.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<!-- Back to Top -->
+<button class="az-back-top" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// ========== LANGUAGE TOGGLE ==========
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.az-lang-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.textContent.trim() === (lang === 'vi' ? 'Tiếng Việt' : 'English'));
+  });
+  localStorage.setItem('az-guide-lang', lang);
+}
+// Restore saved language
+(function() {
+  var saved = localStorage.getItem('az-guide-lang');
+  if (saved) setLang(saved);
+})();
+
+// ========== SEARCH ==========
+function handleSearch(query) {
+  var q = query.toLowerCase().trim();
+  var cards = document.querySelectorAll('.az-card');
+  cards.forEach(function(card) {
+    if (!q) {
+      card.classList.remove('az-search-hidden');
+      return;
+    }
+    var text = card.textContent.toLowerCase();
+    if (text.indexOf(q) !== -1) {
+      card.classList.remove('az-search-hidden');
+    } else {
+      card.classList.add('az-search-hidden');
+    }
+  });
+}
+
+// ========== ACTIVE NAV HIGHLIGHT ==========
+(function() {
+  var sections = document.querySelectorAll('.az-section');
+  var navLinks = document.querySelectorAll('.az-nav-section > .az-nav-link');
+  window.addEventListener('scroll', function() {
+    var scrollPos = window.scrollY + 120;
+    sections.forEach(function(sec, i) {
+      if (sec.offsetTop <= scrollPos && (sec.offsetTop + sec.offsetHeight) > scrollPos) {
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        if (navLinks[i]) navLinks[i].classList.add('active');
+      }
+    });
+    // Back to top button
+    var btn = document.getElementById('backTopBtn');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+})();
+</script>
+</body>
+</html>
